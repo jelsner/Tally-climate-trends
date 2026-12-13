@@ -1,0 +1,57 @@
+{
+  "hot-days-original.Rmd": {
+    "url": "https://raw.githubusercontent.com/jelsner/hot-days/master/hot-days.Rmd",
+    "sha256": "028ba2d4e64b603fd3f10249f8dacd020de63b26882b55c8e3a822f6db7e04ed",
+    "retrieved": "2026-10-22"
+  },
+  "TLH_SOD1892-original.csv": {
+    "url": "https://raw.githubusercontent.com/jelsner/hot-days/master/TLH_SOD1892.csv",
+    "sha256": "2784503c247bf50d4f10f7f3d57706f5c4a9c33f369f318f1bcc1931960c4a55",
+    "retrieved": "2026-10-22"
+  },
+  "USW00093805.dly": {
+    "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00093805.dly",
+    "sha256": "2e3ad819cfa1f46b6f07296437fd767a9a3c600f375b44f5dfcb678746d08996",
+    "retrieved": "2026-10-22"
+  },
+  "NOAA_LCD_2025_08.pdf": {
+    "url": "https://climatecenter.fsu.edu/images/fcc/data/lcdtables/2025_TLH%2008.pdf",
+    "sha256": "34835eb3ad2804cd604e59c40a328dd309fac60a00e9d7e3dca051e86b194da2",
+    "retrieved": "2026-10-22"
+  },
+  "HOMR_USW00093805.json": {
+    "url": "https://www.ncei.noaa.gov/access/homr/services/station/search?qid=GHCND:USW00093805&date=all&phrData=false",
+    "sha256": "074fb632984995a67238dd6165fb804c7af27f13374427532e44763d50b0efb1",
+    "retrieved": "2026-10-22"
+  },
+  "USC00087429.dly": {
+    "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00087429.dly",
+    "sha256": "434d5ced3e5f29aaf658808ef41314c668ab8ffb0949222a3e0d033bc1436dc3",
+    "retrieved": "2026-10-22"
+  },
+  "USC00085880.dly": {
+    "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00085880.dly",
+    "sha256": "907406eec778ea92990bc693b9bd4c8b6ae05cf94a53eef5fd90052f14affb91",
+    "retrieved": "2026-10-22"
+  },
+  "USC00081502.dly": {
+    "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00081502.dly",
+    "sha256": "087f3b027e9025999624555d7815a24b207fcf54ae0695c07fb546d44033633c",
+    "retrieved": "2026-10-22"
+  },
+  "USC00085879.dly": {
+    "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00085879.dly",
+    "sha256": "57f0623ed44a4e9afb7744d60cc9ded3e7cfdec758f0589bcce0433ef6eee72e",
+    "retrieved": "2026-10-22"
+  },
+  "ghcnd-stations.txt": {
+    "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt",
+    "sha256": "428eabc955883187935bce283766d5646e3ed7484b92eb0803874c0e8dd9b342",
+    "retrieved": "2026-10-22"
+  },
+  "HOMR_USW00093805_elements.json": {
+    "url": "https://www.ncei.noaa.gov/access/homr/services/station/10002302?date=all&definitions=false",
+    "sha256": "ec8e2be1142a1a46398921f6815f0df3d026e579b770567690942043a5c18438",
+    "retrieved": "2026-10-22"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "cutoff": "2026-10-18",
+  "original_repairs": [
+    [
+      "2005-07-08",
+      "TMAX",
+      96.0
+    ],
+    [
+      "2005-07-08",
+      "TMIN",
+      71.0
+    ],
+    [
+      "2002-10-08",
+      "TMIN",
+      69.0
+    ]
+  ],
+  "lcd_2025_repairs": [
+    [
+      "2025-08-18",
+      "TMAX",
+      94
+    ],
+    [
+      "2025-08-18",
+      "TMIN",
+      75
+    ],
+    [
+      "2025-08-28",
+      "TMIN",
+      66
+    ]
+  ],
+  "archived_numeric_revisions": 0,
+  "archived_endpoint_revisions": 0,
+  "modern_flagged_or_missing": 221,
+  "primary_missing": 0,
+  "original_hot_day_total": 128,
+  "original_hot_night_total": 162
+}

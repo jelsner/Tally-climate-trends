@@ -1,0 +1,6 @@
+# Scientific-library versions used for the October 2026 analysis.
+# Python >=3.11; R and its recommended MASS package are also required.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.16.3
+matplotlib==3.10.8

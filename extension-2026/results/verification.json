@@ -1,0 +1,19 @@
+{
+  "TMAX_100_2018_MASS_beta_difference": 3.921288016517366e-10,
+  "TMAX_100_2018_MASS_loglik_difference": 3.410605131648481e-13,
+  "TMAX_100_2025_MASS_beta_difference": 1.1425069917914144e-10,
+  "TMAX_100_2025_MASS_loglik_difference": 5.684341886080801e-13,
+  "TMAX_100_2026_MASS_beta_difference": 6.619529924201117e-11,
+  "TMAX_100_2026_MASS_loglik_difference": 1.1368683772161603e-13,
+  "TMIN_77_2018_MASS_beta_difference": 9.068220480079603e-11,
+  "TMIN_77_2018_MASS_loglik_difference": 1.1368683772161603e-13,
+  "TMIN_77_2025_MASS_beta_difference": 3.604130188739063e-11,
+  "TMIN_77_2025_MASS_loglik_difference": 3.126388037344441e-13,
+  "TMIN_77_2026_MASS_beta_difference": 2.6937202468602095e-11,
+  "TMIN_77_2026_MASS_loglik_difference": 2.842170943040401e-14,
+  "annual_daily_count_agreement": true,
+  "original_128_hot_days_162_hot_nights": true,
+  "frozen_test_years": 8,
+  "primary_daily_missing": 0,
+  "RPS_identity_error": 1.1102230246251565e-16
+}
