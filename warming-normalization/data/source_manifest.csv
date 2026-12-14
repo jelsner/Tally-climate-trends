@@ -1,0 +1,6 @@
+Key,MD5,Origin
+global,182953e21ba7e197886c97193e0f1e29,NASA GISTEMP v4 CSV; accessed 2026-12-14
+kbdi_annual,4cb4ecca59936be6f92214619ee9476c,KBDI/data/processed/annual-climate.csv; copied 2026-12-14
+kbdi_monthly,0a775cfa96c8776cab0f7f1f102f63af,KBDI/data/processed/monthly-climate.csv; copied 2026-12-14
+heat_annual,16f070f6e97ee83b1e2cc43b662ce7cc,extension-2026/data/annual_counts.csv
+heat_daily,717a141ede5f59ee2b0d9d70f24972da,extension-2026/data/airport_daily_analysis.csv

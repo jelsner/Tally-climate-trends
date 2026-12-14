@@ -1,0 +1,24 @@
+Action,OriginalPath,NewPath,Bytes,Reason
+move,ANNUAL_UPDATE.md,docs/ANNUAL_UPDATE.md,7115,Archive historical material or organize documentation/results; retain content.
+move,TLHClimate.Rmd,archive/heat-2019/TLHClimate.Rmd,14093,Archive historical material or organize documentation/results; retain content.
+move,BoundingBoxes.Rmd,archive/exploratory/BoundingBoxes.Rmd,486,Archive historical material or organize documentation/results; retain content.
+move,google.rtf,archive/heat-2019/notes/google.rtf,560,Archive historical material or organize documentation/results; retain content.
+move,warming-normalization/REPORT.md,warming-normalization/results/REPORT.md,7818,Archive historical material or organize documentation/results; retain content.
+move,BaseMap.pdf,archive/heat-2019/figures/BaseMap.pdf,1722627,Archive historical material or organize documentation/results; retain content.
+move,DailyCounts.pdf,archive/heat-2019/figures/DailyCounts.pdf,6065,Archive historical material or organize documentation/results; retain content.
+move,Epochs.pdf,archive/heat-2019/figures/Epochs.pdf,16185,Archive historical material or organize documentation/results; retain content.
+move,EventsFrequencyDuration.pdf,archive/heat-2019/figures/EventsFrequencyDuration.pdf,13727,Archive historical material or organize documentation/results; retain content.
+move,ExtendedTImeSeriesCounts2.pdf,archive/heat-2019/figures/ExtendedTImeSeriesCounts2.pdf,11410,Archive historical material or organize documentation/results; retain content.
+move,ExtendedTimeSeriesCounts.pdf,archive/heat-2019/figures/ExtendedTimeSeriesCounts.pdf,11494,Archive historical material or organize documentation/results; retain content.
+move,GoogleMap.pdf,archive/heat-2019/figures/GoogleMap.pdf,1713326,Archive historical material or organize documentation/results; retain content.
+move,HotStripes.pdf,archive/heat-2019/figures/HotStripes.pdf,6260,Archive historical material or organize documentation/results; retain content.
+move,ModelEstimates.pdf,archive/heat-2019/figures/ModelEstimates.pdf,65982,Archive historical material or organize documentation/results; retain content.
+move,TLHmap.pdf,archive/heat-2019/figures/TLHmap.pdf,1713326,Archive historical material or organize documentation/results; retain content.
+move,TempDists.pdf,archive/heat-2019/figures/TempDists.pdf,5753,Archive historical material or organize documentation/results; retain content.
+move,TimeSeriesCounts.pdf,archive/heat-2019/figures/TimeSeriesCounts.pdf,6580,Archive historical material or organize documentation/results; retain content.
+delete,TLHClimateOLD.Rmd,,14093,Exact duplicate of TLHClimate.Rmd (retained under archive/heat-2019).
+delete,hot-days.Rmd,,46235,Exact duplicate of preserved extension-2026/data/hot-days-original.Rmd.
+delete,TLH_SOD1892.csv,,5359006,Exact duplicate of preserved extension-2026/data/TLH_SOD1892-original.csv.
+delete,SOF_Daily1973.txt,,2034108,Unused Sofia weather extract; not read by retained notebooks or current pipelines.
+delete,TLH_Daily1970.txt,,4345005,Unused older Tallahassee extract; retained heat pipeline uses frozen daily snapshots.
+delete,TLH_Hourly2009.csv,,50664109,Unused historical hourly extract; no retained script reads this file.

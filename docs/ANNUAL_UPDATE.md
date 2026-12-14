@@ -57,4 +57,4 @@ The drought repository currently documents `Rscript scripts/run-all.R --refresh`
 
 ## Next implementation step
 
-Build a versioned station-data refresh shared by the two analyses, parameterize the heat update, and separate weather/KBDI processing from the drought repository's fire workflow. A future combined runner should produce a new release without overwriting past results. This guide records that direction; the existing scientific code and results have not been changed by this scope update.
+Build a versioned station-data refresh shared by the two analyses, parameterize the heat update, and separate weather/KBDI processing from the drought repository's fire workflow. A future combined runner should produce a new release without overwriting past results. The standalone `warming-normalization/` analysis now reproduces fixed 1945-2025 ratios from frozen inputs, but does not refresh weather or recalculate KBDI. This guide records the remaining updater direction; the existing scientific code and results have not been changed by this scope update.

@@ -7,10 +7,10 @@ The NASA GISTEMP v4 annual global land-ocean record gives a linear warming rate 
 ## Annual indicators
 
 | Annual indicator | Local trend per decade | Increase per global degree C | Conditional 95% interval | Eligible years |
-|----|----|----|----|----|
+| --- | --- | --- | --- | --- |
 | Annual mean KBDI-equivalent moisture deficit | 2.626 mm | 17.53 mm | 3.85 to 31.20 | 1945-2024 (n=69) |
-| Annual hot days: Tmax \>=100 F | 0.417 days/year | 2.78 days/year | 1.08 to 4.48 | 1945-2025 (n=81) |
-| Annual hot nights: Tmin \>=77 F | 1.152 nights/year | 7.69 nights/year | 4.30 to 11.07 | 1945-2025 (n=81) |
+| Annual hot days: Tmax >=100 F | 0.417 days/year | 2.78 days/year | 1.08 to 4.48 | 1945-2025 (n=81) |
+| Annual hot nights: Tmin >=77 F | 1.152 nights/year | 7.69 nights/year | 4.30 to 11.07 | 1945-2025 (n=81) |
 
 Hot days have daily maximum temperature at least 100 degrees F (approximately 37.8 degrees C); hot nights have daily minimum at least 77 degrees F (25 degrees C). A hot night here is a high daily minimum, not a separate sunset-to-sunrise measurement. All 81 heat years from 1945 through 2025 have complete calendar coverage. Saved counts were independently recalculated from daily observations, retaining the earlier integer-Fahrenheit processing and documented repairs. No partial 2026 counts enter these calculations.
 
@@ -35,7 +35,7 @@ Local and global trend intervals use lag-3 Newey-West covariance, without prewhi
 The earlier heat scripts use negative-binomial NB2 counts with a log-linear time trend. That multiplicative model differs from the primary additive linear summary above. Refit over 1945-2025, retaining zero-count years, it gives:
 
 | Indicator | Fitted annual count in 1945 | Fitted annual count in 2025 | Average annual count increase per degree C |
-|----|----|----|----|
+| --- | --- | --- | --- |
 | TMAX_100 | 0.393 | 4.528 | 3.45 |
 | TMIN_77 | 0.211 | 10.521 | 8.60 |
 
@@ -44,7 +44,7 @@ The last column is the fitted 2025-minus-1945 annual count change divided by fit
 ## Monthly moisture-deficit supplement
 
 | Month | mm per global degree C | Conditional 95% interval | Adjusted p | Last eligible year |
-|----|----|----|----|----|
+| --- | --- | --- | --- | --- |
 | January | 8.5 | -25.0 to 42.0 | 0.670 | 2025 |
 | February | 4.2 | -28.5 to 36.9 | 0.798 | 2025 |
 | March | 6.2 | -18.0 to 30.5 | 0.670 | 2025 |
@@ -69,8 +69,9 @@ Monthly intervals use the same fixed-denominator convention. Adjusted p-values u
 
 From the repository root, run:
 
-``` sh
+```sh
 Rscript warming-normalization/run_analysis.R
 ```
 
 Dependencies are R, MASS and sandwich. The script runs offline; it verifies frozen source hashes before computing results. It checks full daily heat coverage, threshold counts and KBDI monthly-to-annual aggregation. Outputs include this generated report, annual and monthly result CSVs, the global reference, negative-binomial comparison, denominator sensitivities, a coverage audit, input hashes and R session information.
+

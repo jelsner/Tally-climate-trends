@@ -1,0 +1,6 @@
+"Key","Path","MD5"
+"global","/private/tmp/tally-cleanup-work/cleaned/warming-normalization/data/gistemp_global_snapshot.csv","182953e21ba7e197886c97193e0f1e29"
+"kbdi_annual","/private/tmp/tally-cleanup-work/cleaned/warming-normalization/data/kbdi_annual_snapshot.csv","4cb4ecca59936be6f92214619ee9476c"
+"kbdi_monthly","/private/tmp/tally-cleanup-work/cleaned/warming-normalization/data/kbdi_monthly_snapshot.csv","0a775cfa96c8776cab0f7f1f102f63af"
+"heat_annual","/private/tmp/tally-cleanup-work/cleaned/extension-2026/data/annual_counts.csv","16f070f6e97ee83b1e2cc43b662ce7cc"
+"heat_daily","/private/tmp/tally-cleanup-work/cleaned/extension-2026/data/airport_daily_analysis.csv","717a141ede5f59ee2b0d9d70f24972da"
