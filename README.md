@@ -11,6 +11,7 @@ outside its current scope.
 |---|---|---|
 | Climate trends per degree of global warming, 1945-2025 | [Annual results and monthly KBDI supplement](warming-normalization/results/REPORT.md) | `Rscript warming-normalization/run_analysis.R` |
 | Soil-moisture memory versus airport KBDI | [Matched-date and averaging test](soil-moisture-memory/results/REPORT.md) | `Rscript soil-moisture-memory/run_analysis.R` |
+| Freezing lows and cool daytime highs | [Cold-event trends and station-history sensitivity](cold-extremes/results/REPORT.md) | `Rscript cold-extremes/run_analysis.R` |
 | Preserved 2026 extreme-heat extension | [Heat study report](extension-2026/REPORT.md) | `python3 extension-2026/run_analysis.py` |
 
 The warming-normalization report expresses annual mean moisture deficit and
@@ -36,6 +37,7 @@ validation models and documented repairs are retained unchanged.
 |---|---|
 | `warming-normalization/` | Current R analysis, frozen inputs and generated results |
 | `soil-moisture-memory/` | Independent measured-moisture comparison, matched dates and trailing averages |
+| `cold-extremes/` | Annual freezing-low and cool-high counts, trends and source checks |
 | `extension-2026/` | Reproducible heat extension, snapshots and results |
 | `docs/` | [Repository map](docs/REPOSITORY_MAP.md), [annual update guide](docs/ANNUAL_UPDATE.md), [cleanup record](docs/CLEANUP.md) |
 | `archive/` | Older exploratory notebooks and publication-era figures |

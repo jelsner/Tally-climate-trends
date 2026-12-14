@@ -19,11 +19,19 @@ Suggested cadence: once each January or February, subject to availability and qu
 |------------------------|------------------------|------------------------|
 | Hot days | Annual count with daily maximum ≥100°F | Extreme daytime heat at the airport |
 | Hot nights | Annual count with daily minimum ≥77°F | High daily minima at the airport; not a separate sunset-to-sunrise measurement |
+| Freezing lows | Annual count with daily minimum ≤32°F | Airport freezing-day frequency; retain station-history sensitivity |
+| Cool highs | Annual count with daily maximum <50°F | Days remaining below 50°F; exactly 50°F is excluded |
 | Dryness | Annual and calendar-month mean KBDI deficit | Magnitude and seasonality of modeled moisture deficit |
 | High deficit | Annual days with KBDI \>650 | Continuity with the existing analysis; not a city impact threshold or official drought category |
 | Context | Rainfall totals and mean daily maximum/minimum temperatures | Describe accompanying weather trends without assuming a causal mechanism |
 
 Dry-spell duration, recovery after rain, and coincident heat/high-deficit days are possible later additions. Define their thresholds and missing-data rules before evaluating trends; they are not current combined outputs.
+
+The separate `cold-extremes/` runner analyzes complete calendar years through
+2025 from the frozen heat-study inputs. Its report compares the full station
+record with 1962-forward observations following the documented March 1961
+airport relocation. Keep both periods visible in updates; do not substitute
+the heat study's 2026 completion assumption for observed winter temperatures.
 
 KBDI ranges from 0 to 800 and represents modeled cumulative moisture deficit from drying and rainfall. Its historical fire-management origin does not make fire observations necessary to calculate it. It should not be presented as a direct measurement of soil water across Tallahassee, groundwater, or drinking water supply. See [NOAA/NIDIS KBDI documentation](https://www.drought.gov/data-maps-tools/keetch-byram-drought-index) and [NWS computational guidance](https://www.weather.gov/jan/kb_drought_index).
 

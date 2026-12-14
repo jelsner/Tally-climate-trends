@@ -7,6 +7,7 @@ Run from the repository root:
 ```sh
 Rscript warming-normalization/run_analysis.R
 Rscript soil-moisture-memory/run_analysis.R
+Rscript cold-extremes/run_analysis.R
 python3 extension-2026/run_analysis.py
 ```
 
@@ -29,6 +30,9 @@ Reports are `../warming-normalization/results/REPORT.md` and
   observations, provider metadata and provenance manifests. Its separate R
   runner tests matched dates and trailing means with year-block uncertainty;
   the generated report is `../soil-moisture-memory/results/REPORT.md`.
+- `cold-extremes/` references the frozen heat sources and daily derivative by
+  hash. Its separate runner counts freezing lows and cool daytime highs using
+  complete calendar years, with trend and station-history sensitivities.
 - `archive/` contains historical figures and exploratory notebooks. It is not
   part of either runner. Source bytes are preserved after the moves.
 - `docs/ANNUAL_UPDATE.md` describes the checks and work needed for future yearly
