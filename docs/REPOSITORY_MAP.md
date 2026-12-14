@@ -8,6 +8,7 @@ Run from the repository root:
 Rscript warming-normalization/run_analysis.R
 Rscript soil-moisture-memory/run_analysis.R
 Rscript cold-extremes/run_analysis.R
+Rscript winter-warming/run_analysis.R
 python3 extension-2026/run_analysis.py
 ```
 
@@ -17,6 +18,10 @@ Reports are `../warming-normalization/results/REPORT.md` and
 `../extension-2026/REPORT.md`.
 
 ## Source and result boundaries
+
+The seasonal winter analysis follows the preserved design in
+[`WINTER_WARMING_PLAN.md`](WINTER_WARMING_PLAN.md). Its implemented runner and
+[results](../winter-warming/results/REPORT.md) are in `winter-warming/`.
 
 - Heat `data/` contains both required frozen sources and prepared derivatives.
   `run_analysis.py` verifies the saved source hashes. Retain the whole heat
@@ -33,6 +38,10 @@ Reports are `../warming-normalization/results/REPORT.md` and
 - `cold-extremes/` references the frozen heat sources and daily derivative by
   hash. Its separate runner counts freezing lows and cool daytime highs using
   complete calendar years, with trend and station-history sensitivities.
+- `winter-warming/` references the same frozen source release and the saved
+  winter plan by hash. Its runner recomputes full December-February and
+  November-March seasons, rather than relabeling annual cold-event counts.
+  It includes winter coverage, provider-QC checks and station-era comparisons.
 - `archive/` contains historical figures and exploratory notebooks. It is not
   part of either runner. Source bytes are preserved after the moves.
 - `docs/ANNUAL_UPDATE.md` describes the checks and work needed for future yearly

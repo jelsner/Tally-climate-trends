@@ -33,6 +33,14 @@ record with 1962-forward observations following the documented March 1961
 airport relocation. Keep both periods visible in updates; do not substitute
 the heat study's 2026 completion assumption for observed winter temperatures.
 
+The separate `winter-warming/` analysis implements
+[`WINTER_WARMING_PLAN.md`](WINTER_WARMING_PLAN.md) using complete winter seasons.
+The frozen October 2026 daily snapshot supports winter 2025-26 even though
+calendar year 2026 is incomplete. In a future version, update only through the
+latest complete December-February season (and separately check November-March).
+Keep the post-March-1961, full-record and recent-era comparisons, winter-level
+coverage, fixed definitions and provider-quality sensitivities visible.
+
 KBDI ranges from 0 to 800 and represents modeled cumulative moisture deficit from drying and rainfall. Its historical fire-management origin does not make fire observations necessary to calculate it. It should not be presented as a direct measurement of soil water across Tallahassee, groundwater, or drinking water supply. See [NOAA/NIDIS KBDI documentation](https://www.drought.gov/data-maps-tools/keetch-byram-drought-index) and [NWS computational guidance](https://www.weather.gov/jan/kb_drought_index).
 
 ## Present implementation
