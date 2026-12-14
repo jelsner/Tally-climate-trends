@@ -1,0 +1,17 @@
+{
+  "analysis_date": "2026-12-14",
+  "seed": 20261214,
+  "replicates": 2000,
+  "windows_days": [1, 7, 14, 28, 56],
+  "primary": "5.08 cm, 28-day trailing mean versus instantaneous; month anomalies; full period",
+  "bootstrap": "Calendar-year blocks (1-year primary; 2-year sensitivity), paired statistics; recenter every resample",
+  "qc": "V only, finite 0-100 percent, no imputation, complete trailing windows",
+  "timing": "Midnight soil moisture D paired with end-of-day KBDI D-1; same-date sensitivity on shared dates",
+  "kbdi": "Inherited index and 365-day gap/spin-up eligibility, no recalculation",
+  "inputs": {
+    "metadata.json": "f7e8bb4237dddbb9714c5e065319ae1a",
+    "original-comparison-manifest.json": "bf4c201f3442e069d92fea249a052487",
+    "original-download-manifest.json": "ccfc38fbf47c10c1da92003d580c5f58",
+    "wakulla-soil-moisture-kbdi.csv": "296d66bfad3337f6ad130ef5b7566cbb"
+  }
+}

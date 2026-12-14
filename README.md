@@ -10,6 +10,7 @@ outside its current scope.
 | Analysis | Report | Reproduce from the repository root |
 |---|---|---|
 | Climate trends per degree of global warming, 1945-2025 | [Annual results and monthly KBDI supplement](warming-normalization/results/REPORT.md) | `Rscript warming-normalization/run_analysis.R` |
+| Soil-moisture memory versus airport KBDI | [Matched-date and averaging test](soil-moisture-memory/results/REPORT.md) | `Rscript soil-moisture-memory/run_analysis.R` |
 | Preserved 2026 extreme-heat extension | [Heat study report](extension-2026/REPORT.md) | `python3 extension-2026/run_analysis.py` |
 
 The warming-normalization report expresses annual mean moisture deficit and
@@ -34,13 +35,14 @@ validation models and documented repairs are retained unchanged.
 | Directory | Contents |
 |---|---|
 | `warming-normalization/` | Current R analysis, frozen inputs and generated results |
+| `soil-moisture-memory/` | Independent measured-moisture comparison, matched dates and trailing averages |
 | `extension-2026/` | Reproducible heat extension, snapshots and results |
 | `docs/` | [Repository map](docs/REPOSITORY_MAP.md), [annual update guide](docs/ANNUAL_UPDATE.md), [cleanup record](docs/CLEANUP.md) |
 | `archive/` | Older exploratory notebooks and publication-era figures |
 
 The historical ANF wildfire application and full KBDI weather/index pipeline
 remain in the separate `../KBDI/` checkout; this cleanup does not modify it.
-The two retained runners are offline reproductions, not combined annual updaters.
+The analysis runners are offline reproductions, not combined annual updaters.
 
 ## Original study
 
