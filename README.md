@@ -1,4 +1,23 @@
-# Tallahassee extreme heat
+# Tallahassee climate: extreme heat and dry conditions
+
+This project tracks climate trends relevant to the city of Tallahassee using
+the long-term airport weather record. Its two main themes are extremely hot
+days and nights, and drought/dry conditions estimated with the Keetch–Byram
+Drought Index (KBDI). The focus of future KBDI work is Tallahassee's climate;
+ANF wildfire occurrence and prediction are outside the current scope.
+
+The heat analysis is maintained in this repository. The drought analysis is
+currently in the neighboring `../KBDI/` repository, whose existing reports and
+runner still include the earlier forest/fire application. Their inclusion in
+the wider Tallahassee climate project does not yet provide a combined updater.
+
+See the [annual update guide](ANNUAL_UPDATE.md) for the shared scope, indicators,
+data checks, and work needed to support a yearly refresh. Airport observations
+provide a consistent reference for Tallahassee; they do not measure conditions
+in every neighborhood. KBDI is a modeled moisture-deficit indicator rather than
+a direct measurement of urban soil moisture or water supplies.
+
+## Extreme-heat study
 
 Data and analysis for Elsner & Elsner (2019), *More hots: Quantifying upward trends in the number of extremely hot days and nights in Tallahassee, Florida, USA: 1892–2018*. [Original paper](https://doi.org/10.1002/joc.6308).
 
