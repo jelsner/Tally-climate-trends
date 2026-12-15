@@ -25,7 +25,11 @@ Reports are `../warming-normalization/results/REPORT.md` and
   in a clone. See the module README for download and reproduction commands.
   `select_hourly.R` then selects one QC-eligible temperature per fixed clock
   hour, with special-report/tolerance comparisons and strict winter coverage.
-  The selected data and provenance also remain local-only.
+  `winter_means.R` applies the prespecified winter-completeness rules and
+  computes clock-balanced winter means, fixed day/night blocks and trends,
+  with threshold and matched-daily-record comparisons. The selected data,
+  means, reports, figures and provenance also remain local-only. Run
+  `Rscript hourly-coverage/winter_means.R` after selection.
 
 The seasonal winter analysis follows the preserved design in
 [`WINTER_WARMING_PLAN.md`](WINTER_WARMING_PLAN.md). Its implemented runner and

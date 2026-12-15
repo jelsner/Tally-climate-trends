@@ -1,8 +1,9 @@
-# Airport hourly coverage and fixed-hour selection
+# Airport hourly coverage, selection and winter means
 
 This module downloads and audits NOAA GHCNh `USW00093805`, beginning at
-**March 29, 1961, 00:00 local standard time (EST, UTC-5)**. It does not fit
-temperature trends, fill missing observations or construct winter means.
+**March 29, 1961, 00:00 local standard time (EST, UTC-5)**. Subsequent steps
+select one observation per clock hour and compute winter means under fixed
+completeness rules. Missing hourly observations are never filled.
 
 All downloaded observations, documentation, manifests, intermediate files,
 detailed audit tables, plots and the generated report are saved under:
@@ -147,6 +148,43 @@ do not reinterpret them as UTC or daylight-saving-aware civil time.
 The selection report is `selection-v1/REPORT.md`. Coverage is provided by year,
 month and hour, together with strict daily/winter completeness. No gaps are
 filled and no winter means or trends are fitted at this selection step.
+
+## Compute winter means through time
+
+After selection, run:
+
+```sh
+Rscript hourly-coverage/winter_means.R
+```
+
+The [winter-mean design](WINTER_MEANS_DESIGN.md) was saved before inspecting
+these winter means. A primary eligible winter requires at least 99% of all
+expected hours, 98% in every month, 90% in every month × clock-hour cell, and
+no missing run longer than six hours. Strict 100% and relaxed 95% rules are
+retained as sensitivities rather than chosen by the fitted warming rate.
+
+Within each month, the 24 observed clock-hour cell means receive equal weight;
+months receive calendar-day weights. This controls uneven sampling, but still
+assumes observed days represent missing days within each cell. The runner
+compares the available-hour mean, fixed 12-hour day/night blocks, November-March,
+alternative hourly selections, and the preserved daily-extrema midpoint on
+matched winters. Trend uncertainty uses actual calendar-year lags even when
+winters are excluded. The earlier daily analysis remains unchanged.
+
+All detailed products remain local-only in:
+
+```text
+local-data/hourly-weather/ghcnh-2026-12-15/winter-means-v1/
+```
+
+`REPORT.md` contains figures, completeness counts, exclusions, seasonal and
+block means, trend estimates and sensitivity comparisons.
+`winter_means_coverage.csv` retains all 65 candidate winters ending 1962-2026,
+with explicit ineligibility and missing seasonal means under failed rules.
+`trend_estimates.csv` includes all comparisons and covariance-lag checks.
+Hashes, synthetic and real-data verification, and the R session are saved
+alongside them. The runner verifies the existing raw snapshot without a refresh
+and refuses changed analysis inputs within this release.
 
 ## Sources
 

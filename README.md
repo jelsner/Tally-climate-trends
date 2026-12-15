@@ -14,6 +14,7 @@ outside its current scope.
 | Freezing lows and cool daytime highs | [Cold-event trends and station-history sensitivity](cold-extremes/results/REPORT.md) | `Rscript cold-extremes/run_analysis.R` |
 | Winter warming, 1940-41 through 2025-26 | [Seasonal temperature and cold-event report](winter-warming/results/REPORT.md) | `Rscript winter-warming/run_analysis.R` |
 | Hourly airport coverage and fixed-hour selection from March 29, 1961 | [Local-only archive, audit and hourly series](hourly-coverage/README.md) | `Rscript hourly-coverage/select_hourly.R` after download and audit |
+| Winter means from hourly observations, 1961-62 onward | [Completeness, weighted means and comparisons](hourly-coverage/README.md#compute-winter-means-through-time) | `Rscript hourly-coverage/winter_means.R` after selection |
 | Preserved 2026 extreme-heat extension | [Heat study report](extension-2026/REPORT.md) | `python3 extension-2026/run_analysis.py` |
 
 The warming-normalization report expresses annual mean moisture deficit and
@@ -41,7 +42,7 @@ validation models and documented repairs are retained unchanged.
 | `soil-moisture-memory/` | Independent measured-moisture comparison, matched dates and trailing averages |
 | `cold-extremes/` | Annual freezing-low and cool-high counts, trends and source checks |
 | `winter-warming/` | Complete winter temperatures and cold-event counts, station eras and coverage checks |
-| `hourly-coverage/` | Download and audit scripts; observations and audit outputs are excluded from Git under `local-data/` |
+| `hourly-coverage/` | Hourly download, audit, selection and winter-mean scripts; data and generated outputs stay in Git-ignored `local-data/` |
 | `extension-2026/` | Reproducible heat extension, snapshots and results |
 | `docs/` | [Repository map](docs/REPOSITORY_MAP.md), [annual update guide](docs/ANNUAL_UPDATE.md), [cleanup record](docs/CLEANUP.md) |
 | `archive/` | Older exploratory notebooks and publication-era figures |
