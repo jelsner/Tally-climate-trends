@@ -17,6 +17,8 @@ outside its current scope.
 | Winter means from hourly observations, 1961-62 onward | [Completeness, weighted means and comparisons](hourly-coverage/README.md#compute-winter-means-through-time) | `Rscript hourly-coverage/winter_means.R` after selection |
 | Winter warming by clock hour, 1961-62 onward | [Matched winters and paired hour comparisons](hourly-coverage/README.md#compare-warming-at-each-clock-hour) | `Rscript hourly-coverage/winter_hour_trends.R` after winter means |
 | Snow-bearing hourly reports since March 29, 1961 | [Snow coding, annual counts and reporting limitations](hourly-coverage/README.md#count-snow-bearing-reports) | `Rscript hourly-coverage/snow_reports.R` after selection and codebook download |
+| Annual precipitation from daily observations | [Complete annual totals, station eras and trend checks](annual-rainfall/README.md) | `Rscript annual-rainfall/run_analysis.R` after daily snapshot download |
+| Quantile trends in annual precipitation, 1962–2025 | [Median and upper-percentile regressions](annual-rainfall/README.md#quantile-regression-of-annual-totals) | `Rscript annual-rainfall/run_quantile_analysis.R` after annual totals |
 | Preserved 2026 extreme-heat extension | [Heat study report](extension-2026/REPORT.md) | `python3 extension-2026/run_analysis.py` |
 
 The warming-normalization report expresses annual mean moisture deficit and
@@ -45,6 +47,7 @@ validation models and documented repairs are retained unchanged.
 | `cold-extremes/` | Annual freezing-low and cool-high counts, trends and source checks |
 | `winter-warming/` | Complete winter temperatures and cold-event counts, station eras and coverage checks |
 | `hourly-coverage/` | Hourly download, audit, selection and winter-mean scripts; data and generated outputs stay in Git-ignored `local-data/` |
+| `annual-rainfall/` | Daily precipitation download, completeness and annual-trend scripts; new data and results stay in Git-ignored `local-data/` |
 | `extension-2026/` | Reproducible heat extension, snapshots and results |
 | `docs/` | [Repository map](docs/REPOSITORY_MAP.md), [annual update guide](docs/ANNUAL_UPDATE.md), [cleanup record](docs/CLEANUP.md) |
 | `archive/` | Older exploratory notebooks and publication-era figures |

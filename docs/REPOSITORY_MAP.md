@@ -38,6 +38,18 @@ Reports are `../warming-normalization/results/REPORT.md` and
   availability, and estimates descriptive rare-count trends. Original METAR
   spot checks and source manifests accompany the local-only snow report.
 
+- `annual-rainfall/` freezes a separate December 2026 daily snapshot and sums
+  complete calendar-year precipitation. It checks daily quality/measurement
+  flags, one sourced trace supplement, station/gauge eras, actual-year trend
+  covariance and source revisions. New data, ledgers and generated annual
+  tables/reports remain in Git-ignored `local-data/daily-weather/`. Run
+  `python3 annual-rainfall/download.py`, then
+  `Rscript annual-rainfall/run_analysis.R`. Older source files are preserved.
+  `run_quantile_analysis.R` then estimates conditional annual-total percentile
+  trends on the same complete 1962-2025 years, with joint calendar-block
+  resampling, paired slope comparisons and upper-tail influence diagnostics.
+  Quantile data, figures, bootstrap draws and reports also remain local-only.
+
 The seasonal winter analysis follows the preserved design in
 [`WINTER_WARMING_PLAN.md`](WINTER_WARMING_PLAN.md). Its implemented runner and
 [results](../winter-warming/results/REPORT.md) are in `winter-warming/`.

@@ -41,6 +41,15 @@ latest complete December-February season (and separately check November-March).
 Keep the post-March-1961, full-record and recent-era comparisons, winter-level
 coverage, fixed definitions and provider-quality sensitivities visible.
 
+The separate `annual-rainfall/` runner now sums complete daily precipitation
+years from a new December 2026 snapshot, with provider flags, presumed-zero
+and sourced-supplement sensitivities, station/gauge periods and trend
+uncertainty. It excludes unfinished 2026. Its snapshots and results remain
+local-only under `local-data/daily-weather/`; it does not refresh the heat,
+winter or KBDI inputs. A future annual release must preserve this version,
+audit source revisions and supplements, and keep the full-record and
+post-1961 comparisons visible.
+
 KBDI ranges from 0 to 800 and represents modeled cumulative moisture deficit from drying and rainfall. Its historical fire-management origin does not make fire observations necessary to calculate it. It should not be presented as a direct measurement of soil water across Tallahassee, groundwater, or drinking water supply. See [NOAA/NIDIS KBDI documentation](https://www.drought.gov/data-maps-tools/keetch-byram-drought-index) and [NWS computational guidance](https://www.weather.gov/jan/kb_drought_index).
 
 ## Present implementation
