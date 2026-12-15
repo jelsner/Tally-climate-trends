@@ -7,7 +7,7 @@ Frozen source release: October 22, 2026. Daily observations end October 18, 2026
 ## Primary results: winters 1961-62 through 2025-26
 
 | Measure | Winters | Trend per decade | 95% interval | p | Holm p |
-|---|---:|---:|---:|---:|---:|
+|----|---:|---:|---:|---:|---:|
 | MeanTemp | 65 | +0.665 F/decade | +0.272 to +1.059 | 0.001254 | not adjusted |
 | MeanTMIN | 65 | +0.752 F/decade | +0.267 to +1.237 | 0.002925 | 0.008952 |
 | MeanTMAX | 65 | +0.579 F/decade | +0.224 to +0.934 | 0.00179 | 0.008952 |
@@ -17,7 +17,7 @@ Frozen source release: October 22, 2026. Daily observations end October 18, 2026
 
 MeanTemp is the primary outcome, defined as the winter average of daily (TMAX + TMIN)/2. MeanTMIN and MeanTMAX are the average daily minima and maxima. They are proxies for nighttime and daytime conditions, not separately measured night/day intervals. The midpoint is not an hourly measured 24-hour mean. No winter average is rounded to a whole degree.
 
-FreezingDays counts daily minima <=32°F. ColdHighs counts daily maxima strictly <50°F; exactly 50°F is excluded. Negative count trends mean fewer such days in the expected winter count. Counts use NB2 regression with an exposure offset for the actual 90/91-day season; fitted counts are standardized to 90 days. These percentage changes concern event frequency, not temperature.
+FreezingDays counts daily minima \<=32°F. ColdHighs counts daily maxima strictly \<50°F; exactly 50°F is excluded. Negative count trends mean fewer such days in the expected winter count. Counts use NB2 regression with an exposure offset for the actual 90/91-day season; fitted counts are standardized to 90 days. These percentage changes concern event frequency, not temperature.
 
 The minimum-temperature trend is larger in point estimate, but the paired night-minus-day slope difference is only 0.17°F per decade (95% interval -0.15 to 0.49). Its interval includes zero, so these results do **not** establish that nights warmed faster than days. The four supporting outcomes remain supported after the planned Holm correction across those outcomes plus the slope contrast; the largest adjusted p-value among those four is 0.01042.
 
@@ -28,7 +28,7 @@ The minimum-temperature trend is larger in point estimate, but the paired night-
 ## Magnitude in observed 30-winter blocks
 
 | Winters | Eligible winters | Mean temperature °F | Mean minimum °F | Mean maximum °F | Freezing days/winter | Cold highs/winter |
-|---|---:|---:|---:|---:|---:|---:|
+|----|---:|---:|---:|---:|---:|---:|
 | 1961-62 through 1990-91 | 30 | 52.33 | 39.75 | 64.92 | 28.70 | 6.07 |
 | 1996-97 through 2025-26 | 30 | 54.53 | 42.27 | 66.79 | 21.43 | 3.97 |
 
@@ -39,7 +39,7 @@ Winter 2025-26 averaged 53.86°F (minimum 40.86°F; maximum 66.86°F), with 28 f
 ## Coverage, flags and source conventions
 
 | Season | Source | Candidate winters | Full record eligible | Post-move eligible | Recent eligible |
-|---|---|---:|---:|---:|---:|
+|----|----|---:|---:|---:|---:|
 | DJF | Primary | 86 | 86 | 65 | 30 |
 | DJF | ProviderRounded | 86 | 83 | 64 | 30 |
 | NovMar | Primary | 86 | 85 | 65 | 30 |
@@ -59,13 +59,13 @@ On overlapping quality-passing dates, rounded provider values agree with the inh
 
 ## Robustness checks
 
-| Winter-average check | Winters | °F per decade | 95% interval |
-|---|---:|---:|---:|
-| DJF, continuity, post-move | 65 | 0.665 | 0.272 to 1.059 |
-| DJF, provider-QC, post-move | 64 | 0.641 | 0.226 to 1.057 |
-| DJF, provider-QC unrounded, post-move | 64 | 0.643 | 0.227 to 1.060 |
-| November-March, continuity, post-move | 65 | 0.647 | 0.348 to 0.945 |
-| DJF, continuity, recent 1996-97 onward | 30 | 1.205 | 0.162 to 2.249 |
+| Winter-average check                   | Winters | °F per decade |   95% interval |
+|----------------------------------------|--------:|--------------:|---------------:|
+| DJF, continuity, post-move             |      65 |         0.665 | 0.272 to 1.059 |
+| DJF, provider-QC, post-move            |      64 |         0.641 | 0.226 to 1.057 |
+| DJF, provider-QC unrounded, post-move  |      64 |         0.643 | 0.227 to 1.060 |
+| November-March, continuity, post-move  |      65 |         0.647 | 0.348 to 0.945 |
+| DJF, continuity, recent 1996-97 onward |      30 |         1.205 | 0.162 to 2.249 |
 
 Both temperature components and both cold-event trends retain their directions with intervals excluding zero in the post-move provider-QC and November-March checks. Temperature intervals using one or eight winter-year covariance lags also retain positive lower bounds; both event-count intervals remain negative. The main conclusion is therefore not dependent on the chosen lag-four covariance, the flagged winter, whole-F conversion or the narrow DJF season.
 
@@ -74,7 +74,7 @@ The recent-era point estimate is larger but has wider uncertainty; no accelerati
 ## Full history and station interpretation
 
 | Measure | Winters | Trend per decade | 95% interval | p | Holm p |
-|---|---:|---:|---:|---:|---:|
+|----|---:|---:|---:|---:|---:|
 | MeanTemp | 86 | +0.129 F/decade | -0.284 to +0.542 | 0.536 | not adjusted |
 | MeanTMIN | 86 | +0.042 F/decade | -0.467 to +0.552 | 0.8692 | not adjusted |
 | MeanTMAX | 86 | +0.216 F/decade | -0.116 to +0.548 | 0.1998 | not adjusted |
@@ -100,7 +100,7 @@ Count fits use NB2, variance = mean + mean²/theta, and offset log(season days /
 
 Lags follow actual winter ending years; omitted winters do not shorten time gaps. Model-based intervals, robust lag-one and lag-eight intervals, residual lag-one correlations, dispersion, optimization gradients and independent coefficient checks are saved. The primary p-value is unadjusted; Holm correction is applied to the five predesignated supporting tests in the primary DJF period. No p-value is interpreted as the probability that a hypothesis is true.
 
-Checks verify frozen hashes; duplicate dates; Celsius conversion and flags; TMIN<=TMAX; review bounds of -50°F to 130°F (no review cases); complete seasonal calendars and leap days; December assignment; exact threshold inclusivity; direct daily aggregation of example winters; midpoint identities; actual-year HAC calculations against explicit lag-pair sums; and NB likelihood/coefficients against independent MASS fits. calendar_year_reconciliation.csv separates each calendar-year cold count into January-February, December of the following winter, and dates outside DJF. This explains why the earlier annual counts and trends differ from winter results.
+Checks verify frozen hashes; duplicate dates; Celsius conversion and flags; TMIN\<=TMAX; review bounds of -50°F to 130°F (no review cases); complete seasonal calendars and leap days; December assignment; exact threshold inclusivity; direct daily aggregation of example winters; midpoint identities; actual-year HAC calculations against explicit lag-pair sums; and NB likelihood/coefficients against independent MASS fits. calendar_year_reconciliation.csv separates each calendar-year cold count into January-February, December of the following winter, and dates outside DJF. This explains why the earlier annual counts and trends differ from winter results.
 
 The statistical design follows [WINTER_WARMING_PLAN.md](../../docs/WINTER_WARMING_PLAN.md). No primary design deviation was required. Run `Rscript winter-warming/run_analysis.R` from the repository root; requires R, MASS, ggplot2 and jsonlite. The input manifest checks the original design and referenced saved sources. Existing heat, annual cold and drought analyses remain unchanged. No provider refresh or scheduled job is created.
 

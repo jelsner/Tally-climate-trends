@@ -9,3 +9,6 @@
 __pycache__/
 *.py[cod]
 .venv/
+
+# Downloaded hourly observations and detailed local audit products
+/local-data/

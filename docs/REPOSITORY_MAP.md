@@ -19,6 +19,14 @@ Reports are `../warming-normalization/results/REPORT.md` and
 
 ## Source and result boundaries
 
+- `hourly-coverage/` downloads and verifies the NOAA GHCNh airport archive and
+  audits reporting coverage from March 29, 1961. All downloaded and generated
+  data are in Git-ignored `local-data/hourly-weather/`; they are not included
+  in a clone. See the module README for download and reproduction commands.
+  `select_hourly.R` then selects one QC-eligible temperature per fixed clock
+  hour, with special-report/tolerance comparisons and strict winter coverage.
+  The selected data and provenance also remain local-only.
+
 The seasonal winter analysis follows the preserved design in
 [`WINTER_WARMING_PLAN.md`](WINTER_WARMING_PLAN.md). Its implemented runner and
 [results](../winter-warming/results/REPORT.md) are in `winter-warming/`.

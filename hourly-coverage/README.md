@@ -1,0 +1,160 @@
+# Airport hourly coverage and fixed-hour selection
+
+This module downloads and audits NOAA GHCNh `USW00093805`, beginning at
+**March 29, 1961, 00:00 local standard time (EST, UTC-5)**. It does not fit
+temperature trends, fill missing observations or construct winter means.
+
+All downloaded observations, documentation, manifests, intermediate files,
+detailed audit tables, plots and the generated report are saved under:
+
+```text
+local-data/hourly-weather/ghcnh-2026-12-15/
+```
+
+The repository `.gitignore` excludes the entire `/local-data/` directory.
+The downloader verifies that its destination is ignored and untracked before
+writing. No downloaded data are staged or pushed. Scripts and this README can
+be versioned independently of the approximately 802 MB station archive.
+
+## Reproduce the saved snapshot
+
+Run from the repository root:
+
+```sh
+python3 hourly-coverage/download.py
+Rscript hourly-coverage/run_audit.R
+```
+
+The downloader requires Python 3 standard-library modules, system `curl`, and
+Git. It uses curl's normal certificate verification. An existing snapshot is
+verified by SHA256 and is not overwritten or refreshed. On initial download,
+the archive size and single-object MD5 ETag are checked against NOAA's saved
+object listing. Temporary downloads use a `.partial` suffix and become final
+files only after curl succeeds. HTTP headers, source URLs, object modification
+time and source hashes are retained locally.
+
+The audit requires R, data.table, ggplot2 and jsonlite. No automatic package
+installation or remote source refresh occurs during the R analysis. It verifies
+the raw snapshot before reading. The generated report is:
+
+```text
+local-data/hourly-weather/ghcnh-2026-12-15/audit/REPORT.md
+```
+
+The snapshot source object was last modified December 12, 2026 and contains
+reports through December 9, 2026 at 18:53 UTC (13:53 EST). The requested audit
+window ends December 14, 2026 at 23:59:59 EST, the last completed local day before
+this release. Hours beyond the source end are identified as an archive tail;
+they are not automatically classified as instrument outages. The full raw
+period-of-record file includes earlier observations, while every audit table
+starts at the requested March 29, 1961 boundary.
+
+## Audit definitions
+
+- Original timestamps remain UTC. Year, month and hour summaries use fixed
+  UTC-5, without daylight-saving transitions.
+- GHCNh rows are harmonized station/timestamp records. The original messages
+  and variable sources may have been combined by NOAA. A row is not necessarily
+  one independent complete original weather report.
+- Main hour bins contain each report's actual timestamp. A second view assigns
+  measured observations within 15 minutes of the nearest clock hour. Multiple
+  reports in one hour count once for coverage. No artificial values are created.
+- Summaries distinguish any record, available temperature, source-aware
+  not-rejected core variables, report type, report minute and other variable
+  availability. Blank flags do not establish that checks ran.
+- QC handling follows the downloaded GHCNh v1.1.0 documentation. Lowercase flags
+  reject the six core variables. Legacy source groups have different numeric
+  codes, notably code 5; code 9 is not automatically a missing value. Unknown
+  combinations are unclassified. The full code inventory remains available.
+- Precipitation and cloud availability do not establish complete independent
+  hourly totals or a consistent cloud measure. Humidity can be derived.
+- The 1961 and latest calendar-year summaries are partial and have explicit
+  expected-hour denominators. Missing rows are represented in the expected
+  calendar, not dropped from the denominator.
+
+## Main output tables
+
+All files below are in the local `audit/` directory:
+
+| File | Content |
+|---|---|
+| `coverage_by_year.csv` | Annual counts and coverage |
+| `coverage_by_year_month.csv` | Monthly counts and coverage |
+| `coverage_by_year_hour.csv` | Diurnal coverage for each year |
+| `coverage_by_year_month_hour.csv` | Full year × month × hour audit |
+| `coverage_by_month_hour.csv` | Pooled month/hour pattern |
+| `nearest_clock_hour_by_year.csv` | Timestamp-assignment comparison |
+| `nearest_clock_hour_by_year_month_hour.csv` | Full nominal-hour audit |
+| `report_minutes_by_year.csv` | Reporting minute and frequency changes |
+| `temperature_report_types_sources_by_year.csv` | Variable-specific types and sources |
+| `quality_code_inventory.csv` | Codes, source groups and screening status |
+| `missing_hour_runs.csv` | Actual-bin gap runs, with archive-tail indicator |
+| `nearest_clock_missing_runs.csv` | Nominal-hour gap runs |
+| `hourly_coverage_grid.csv.gz` | One row per expected actual hour |
+| `verification.json` | Calendar, source, aggregation and storage checks |
+
+The report explains why the apparent 1996-1999 hour-bin holes are largely
+timestamp alignment rather than long gaps in the observation sequence.
+
+## Select one observation per clock hour
+
+After the saved download and audit exist, run:
+
+```sh
+Rscript hourly-coverage/select_hourly.R
+```
+
+The fixed [selection design](SELECTION_DESIGN.md) selects the nearest
+QC-eligible temperature within 15 minutes of a fixed-EST clock hour, excluding
+explicit FM16 and SAOSP specials. Ties follow fixed report/source-aware quality
+priorities and original observation time/identity. Temperature magnitude is
+never a ranking criterion. Legacy SAO can mix routine and special reports, so
+the main series is not described as purely routine throughout its history.
+
+Comparisons allow specials, tighten the tolerance to 10 minutes, or restrict
+report types to identified WMO routine formats. Full candidate ranks, matched-
+hour differences and provenance for unusually large differences are retained.
+The strict routine-type diagnostic cannot supply historical observations that
+used different report codes.
+
+All selection products are local-only under:
+
+```text
+local-data/hourly-weather/ghcnh-2026-12-15/selection-v1/
+```
+
+The primary dataset is `hourly_temperature_primary.csv.gz`, with one row for
+every expected hour, including explicit missing rows. It retains original and
+nominal timestamps, offsets, raw Celsius values, Fahrenheit conversion, flags,
+sources and raw row IDs. `weather_at_primary_selected_times.csv.gz` copies other
+weather variables at those selected raw timestamps, with their own metadata;
+their quality is not guaranteed by the temperature screen.
+
+For example, read the primary series in R with:
+
+```r
+library(data.table)
+h <- fread(
+  "local-data/hourly-weather/ghcnh-2026-12-15/selection-v1/hourly_temperature_primary.csv.gz",
+  colClasses = c(NominalEST="character", ActualEST="character")
+)
+```
+
+Use `TargetEpoch` and `ActualEpoch` (seconds since the Unix epoch, UTC) for
+unambiguous time arithmetic. EST text columns are fixed-UTC-5 display labels;
+do not reinterpret them as UTC or daylight-saving-aware civil time.
+
+The selection report is `selection-v1/REPORT.md`. Coverage is provided by year,
+month and hour, together with strict daily/winter completeness. No gaps are
+filled and no winter means or trends are fitted at this selection step.
+
+## Sources
+
+- [NOAA GHCNh overview](https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly)
+- [Airport period-of-record file](https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-station/GHCNh_USW00093805_por.psv)
+- [GHCNh documentation](https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh_DOCUMENTATION.pdf)
+- [Station list](https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh-station-list.txt)
+
+The existing HOMR station history still governs relocation interpretation.
+Static inventory coordinates are not a dated site history. No claim of perfect
+homogeneity or citywide representativeness follows from good time coverage.
