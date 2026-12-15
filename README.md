@@ -15,6 +15,7 @@ outside its current scope.
 | Winter warming, 1940-41 through 2025-26 | [Seasonal temperature and cold-event report](winter-warming/results/REPORT.md) | `Rscript winter-warming/run_analysis.R` |
 | Hourly airport coverage and fixed-hour selection from March 29, 1961 | [Local-only archive, audit and hourly series](hourly-coverage/README.md) | `Rscript hourly-coverage/select_hourly.R` after download and audit |
 | Winter means from hourly observations, 1961-62 onward | [Completeness, weighted means and comparisons](hourly-coverage/README.md#compute-winter-means-through-time) | `Rscript hourly-coverage/winter_means.R` after selection |
+| Winter warming by clock hour, 1961-62 onward | [Matched winters and paired hour comparisons](hourly-coverage/README.md#compare-warming-at-each-clock-hour) | `Rscript hourly-coverage/winter_hour_trends.R` after winter means |
 | Preserved 2026 extreme-heat extension | [Heat study report](extension-2026/REPORT.md) | `python3 extension-2026/run_analysis.py` |
 
 The warming-normalization report expresses annual mean moisture deficit and

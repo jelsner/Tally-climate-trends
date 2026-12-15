@@ -30,6 +30,9 @@ Reports are `../warming-normalization/results/REPORT.md` and
   with threshold and matched-daily-record comparisons. The selected data,
   means, reports, figures and provenance also remain local-only. Run
   `Rscript hourly-coverage/winter_means.R` after selection.
+  `winter_hour_trends.R` then compares all 24 clock-hour trends on identical
+  eligible winter sets, with paired differences and multiple-comparison
+  uncertainty. These outputs also remain local-only.
 
 The seasonal winter analysis follows the preserved design in
 [`WINTER_WARMING_PLAN.md`](WINTER_WARMING_PLAN.md). Its implemented runner and

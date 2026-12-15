@@ -186,6 +186,30 @@ Hashes, synthetic and real-data verification, and the R session are saved
 alongside them. The runner verifies the existing raw snapshot without a refresh
 and refuses changed analysis inputs within this release.
 
+## Compare warming at each clock hour
+
+After winter means have been computed, run:
+
+```sh
+Rscript hourly-coverage/winter_hour_trends.R
+```
+
+The [clock-hour design](WINTER_HOUR_TRENDS_DESIGN.md) uses the same eligible
+winters for all 24 hours. Each winter/hour mean weights monthly cell means by
+calendar days, so the average across hours recovers the earlier seasonal mean.
+The main scope remains December-February, beginning with winter 1961-62, with
+November-March and the existing selection/completeness rules as sensitivities.
+
+The runner ranks descriptive °F/decade estimates, saves pointwise and
+simultaneous uncertainty, and fits all 276 paired within-winter hour contrasts
+with a Holm correction. A largest point estimate alone does not identify a
+uniquely fastest-warming hour. Counts and rankings under each sensitivity are
+saved so changing the winter sample remains visible.
+
+The report, figure, ranked table, winter/hour means, pairwise tests and hashes
+stay in Git-ignored
+`local-data/hourly-weather/ghcnh-2026-12-15/winter-hour-trends-v1/`.
+
 ## Sources
 
 - [NOAA GHCNh overview](https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly)
