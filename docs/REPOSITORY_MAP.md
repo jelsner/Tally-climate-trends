@@ -33,6 +33,10 @@ Reports are `../warming-normalization/results/REPORT.md` and
   `winter_hour_trends.R` then compares all 24 clock-hour trends on identical
   eligible winter sets, with paired differences and multiple-comparison
   uncertainty. These outputs also remain local-only.
+  `snow_reports.R` decodes present weather at selected times, counts snow-bearing
+  hours by calendar year, audits code/temperature conflicts and weather-code
+  availability, and estimates descriptive rare-count trends. Original METAR
+  spot checks and source manifests accompany the local-only snow report.
 
 The seasonal winter analysis follows the preserved design in
 [`WINTER_WARMING_PLAN.md`](WINTER_WARMING_PLAN.md). Its implemented runner and

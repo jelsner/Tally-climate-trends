@@ -1,4 +1,4 @@
-# Airport hourly coverage, selection and winter means
+# Airport hourly observations, temperature trends and snow reports
 
 This module downloads and audits NOAA GHCNh `USW00093805`, beginning at
 **March 29, 1961, 00:00 local standard time (EST, UTC-5)**. Subsequent steps
@@ -210,11 +210,46 @@ The report, figure, ranked table, winter/hour means, pairwise tests and hashes
 stay in Git-ignored
 `local-data/hourly-weather/ghcnh-2026-12-15/winter-hour-trends-v1/`.
 
+## Count snow-bearing reports
+
+Run after the frozen selection exists and the NOAA present-weather codebook is
+saved as `local-data/hourly-weather/ghcnh-2026-12-15/ghcnh-present-weather-elements.pdf`:
+
+```sh
+Rscript hourly-coverage/snow_reports.R
+```
+
+The [snow-report design](SNOW_REPORTS_DESIGN.md) uses calendar years, with
+partial 1961 and 2026 tabulated separately. Snow, rain/snow mixtures and snow
+showers are decoded in the distinct MW/AW/AU namespaces. The previous selected
+timestamps remain the primary sample; multiple channels at one timestamp
+count once. Source-QC-only counts and a loose air-temperature consistency
+screen are both retained, along with all rejected candidates and conflicts.
+
+Annual, monthly and clock-hour coverage distinguish available observations,
+nonblank weather codes, and zero snow detections. A zero is not certified
+snow-free weather. Changing weather coding and automated reports prevent a
+straightforward climatic interpretation of recorded snow-hour trends.
+Negative-binomial annual count models, any-snow-year logistic models,
+selection/definition comparisons and positive-year influence are descriptive.
+
+All outputs, figures and the report stay local-only under
+`local-data/hourly-weather/ghcnh-2026-12-15/snow-reports-v1/`. The main table is
+`primary_annual_snow_counts.csv`. Original METAR spot checks for three periods
+are cached there separately, with URLs and hashes in `validation_manifest.json`.
+`python3 hourly-coverage/validate_snow_metars.py` verifies the cached texts and
+matches exact timestamps or reports within 10 minutes, retaining the offsets.
+If the validation cache exists, the R runner also verifies it. This checks
+transmitted code content, not snowfall on the ground, and never replaces the
+main observations. Download URLs for the codebook and validation files are
+preserved in the saved manifests; existing snapshots are not refreshed.
+
 ## Sources
 
 - [NOAA GHCNh overview](https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly)
 - [Airport period-of-record file](https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-station/GHCNh_USW00093805_por.psv)
 - [GHCNh documentation](https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh_DOCUMENTATION.pdf)
+- [Present-weather codebook](https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh-present-weather-elements.pdf)
 - [Station list](https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh-station-list.txt)
 
 The existing HOMR station history still governs relocation interpretation.
