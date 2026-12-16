@@ -9,6 +9,7 @@ Rscript warming-normalization/run_analysis.R
 Rscript soil-moisture-memory/run_analysis.R
 Rscript cold-extremes/run_analysis.R
 Rscript winter-warming/run_analysis.R
+Rscript summer-temperature/run_analysis.R
 python3 extension-2026/run_analysis.py
 ```
 
@@ -78,6 +79,14 @@ The seasonal winter analysis follows the preserved design in
   the source/QC checks, common-calendar sample counts and whole-winter
   bootstrap uncertainty; its generated outputs are local-only under
   `local-data/temperature-calendar-minima/`, preserving earlier winter results.
+- `summer-temperature/` uses complete June-August seasons, 1962-2026, and
+  compares 1962-1991 with 1997-2026. Mean trends and calendar peaks cover
+  both daily extrema; quantile trends cover highs only, separately for daily
+  values and summer-average highs. It audits JJA 2026 against the newer daily
+  snapshot, retains source/QC sensitivities and resamples whole summers.
+  All generated tables, draws, shared-axis plots, reports and provenance stay
+  under Git-ignored `local-data/summer-temperature/`. See the module README
+  for requirements and the final high-only output release path.
 - `archive/` contains historical figures and exploratory notebooks. It is not
   part of either runner. Source bytes are preserved after the moves.
 - `docs/ANNUAL_UPDATE.md` describes the checks and work needed for future yearly
