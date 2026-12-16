@@ -73,6 +73,11 @@ The seasonal winter analysis follows the preserved design in
   winter plan by hash. Its runner recomputes full December-February and
   November-March seasons, rather than relabeling annual cold-event counts.
   It includes winter coverage, provider-QC checks and station-era comparisons.
+  `calendar_minima.R` separately compares coldest calendar-day and smoothed
+  seasonal-cycle dates for winters ending 1962-1991 and 1997-2026. It retains
+  the source/QC checks, common-calendar sample counts and whole-winter
+  bootstrap uncertainty; its generated outputs are local-only under
+  `local-data/temperature-calendar-minima/`, preserving earlier winter results.
 - `archive/` contains historical figures and exploratory notebooks. It is not
   part of either runner. Source bytes are preserved after the moves.
 - `docs/ANNUAL_UPDATE.md` describes the checks and work needed for future yearly

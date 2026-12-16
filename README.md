@@ -13,6 +13,7 @@ outside its current scope.
 | Soil-moisture memory versus airport KBDI | [Matched-date and averaging test](soil-moisture-memory/results/REPORT.md) | `Rscript soil-moisture-memory/run_analysis.R` |
 | Freezing lows and cool daytime highs | [Cold-event trends and station-history sensitivity](cold-extremes/results/REPORT.md) | `Rscript cold-extremes/run_analysis.R` |
 | Winter warming, 1940-41 through 2025-26 | [Seasonal temperature and cold-event report](winter-warming/results/REPORT.md) | `Rscript winter-warming/run_analysis.R` |
+| Calendar timing of the coldest average low/high | [Two 30-winter cohorts, raw and smoothed minima](winter-warming/README.md#calendar-dates-of-the-coldest-averages) | `Rscript winter-warming/calendar_minima.R` |
 | Hourly airport coverage and fixed-hour selection from March 29, 1961 | [Local-only archive, audit and hourly series](hourly-coverage/README.md) | `Rscript hourly-coverage/select_hourly.R` after download and audit |
 | Winter means from hourly observations, 1961-62 onward | [Completeness, weighted means and comparisons](hourly-coverage/README.md#compute-winter-means-through-time) | `Rscript hourly-coverage/winter_means.R` after selection |
 | Winter warming by clock hour, 1961-62 onward | [Matched winters and paired hour comparisons](hourly-coverage/README.md#compare-warming-at-each-clock-hour) | `Rscript hourly-coverage/winter_hour_trends.R` after winter means |

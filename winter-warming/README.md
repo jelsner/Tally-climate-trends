@@ -42,3 +42,27 @@ frozen provider flags. The strict QC comparison drops complete affected winters;
 matched-winter comparisons distinguish sample selection from changed values.
 No temperature or event count is filled across a gap. Interpretation remains
 airport-based, with station history and neighborhood limitations stated.
+
+## Calendar dates of the coldest averages
+
+The separate [calendar-minimum design](CALENDAR_MINIMA_DESIGN.md) compares
+winters ending 1962-1991 and 1997-2026, as selected by the user. Run:
+
+```sh
+Rscript winter-warming/calendar_minima.R
+```
+
+This follows the same primary continuity series and paired complete winters.
+It calculates raw calendar-day mean minima and centered 15-, 31- and 45-day
+seasonal-curve minima, using November/March observations for full window
+support. February 29 is retained separately so the common calendar gives
+every date 30 observations per period. Whole-winter resampling estimates
+variability of each date and the direct later-minus-earlier date difference.
+Provider-QC, matched-winter and rounding checks are saved alongside them.
+
+This runner requires data.table, ggplot2 and jsonlite, without new downloads.
+New data tables, draws, figures and the report stay under Git-ignored
+`local-data/temperature-calendar-minima/winter-periods-v1/`. The main table
+is `main_calendar_minimum_comparison.csv`; `REPORT.md` distinguishes raw-day
+fluctuations from the broad seasonal minimum. This follow-up preserves the
+earlier winter results and source manifests.
