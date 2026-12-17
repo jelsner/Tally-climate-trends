@@ -484,6 +484,39 @@ Outputs stay Git-ignored under
 `monthly_thunder_frequencies.csv`, `descriptive_31_day_peak_windows.csv`,
 hourly/daily audits, `REPORT.md` and provenance checks.
 
+## Dew point climatology
+
+```sh
+Rscript hourly-coverage/dewpoint_climatology.R
+```
+
+This descriptive climatology uses dew points at the existing temperature-primary
+fixed-hour timestamps from March 29, 1961 through the frozen December 9, 2026
+source tail. Dew point receives its own source-aware legacy and integrated
+core-variable QC, and explicit dew point FM16/SAOSP specials are excluded.
+No replacement report is sought when dew point is absent or rejected. The raw
+source hash, selection code hashes, and cached dew point values and metadata
+must agree before computation. Source values are already decimal Celsius.
+
+Each calendar-day mean averages its 24 hour-of-day means with equal weights.
+Monthly means use the same clock-hour balance. The calendar curve omits February
+29 and shows raw and centered circular 31-day means; monthly tables retain leap
+days and give pooled hourly 10th/50th/90th percentiles. A separate heatmap shows
+monthly means at each fixed EST hour, without daylight saving time shifts.
+
+All 365 calendar dates have observations at all 24 hours. Missing measurements
+are not filled. Coverage tables retain the partial 1961 start and 2026 tail.
+Sensitivities restrict the calendar-year bounds to 1962–2025, remove four small
+dew-point/air-temperature inconsistencies, compare unbalanced pooled means,
+and retain 15/45-day smoothing. Instrument and source changes, including ASOS,
+limit homogeneous interpretation; no trend or epoch difference is estimated.
+
+Outputs remain Git-ignored under
+`local-data/hourly-weather/ghcnh-2026-12-15/dewpoint-climatology-v1/`, including
+`calendar_dewpoint_climatology.png`, `monthly_hourly_dewpoint_climatology.png`,
+`calendar_dewpoint_curves.csv`, `monthly_dewpoint_summary.csv`, hourly quality
+and coverage audits, `REPORT.md`, manifests and verification checks.
+
 ## Sources
 
 - [NOAA GHCNh overview](https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly)

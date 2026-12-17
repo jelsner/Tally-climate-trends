@@ -47,6 +47,11 @@ Reports are `../warming-normalization/results/REPORT.md` and
   thunderstorm-coded hours and days by calendar date, with circular smoothing,
   source/QC and coverage checks, and separate vicinity/past-hour sensitivities.
   Detailed flags, frequency curves and the report remain local-only.
+  `dewpoint_climatology.R` separately checks dew point at those selected
+  timestamps against the frozen raw archive and its own source/QC metadata.
+  Calendar and monthly means balance the 24 clock hours; monthly quantiles,
+  a month/hour heatmap, coverage and physical-consistency sensitivities are
+  saved with the annual smoothed curve under Git-ignored `local-data/`.
   `wind_calendar.R` separately averages daily maximum reported winds by
   calendar date with circular smoothing and daily coverage checks. Sustained
   wind and conditional reported-gust-day curves are explicitly distinguished;
