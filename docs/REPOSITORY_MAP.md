@@ -51,6 +51,20 @@ Reports are `../warming-normalization/results/REPORT.md` and
   1962-1991 versus 1997-2026, with matched fixed-hour sampling sensitivity.
   The pooled wind release remains unchanged; generated epoch plots, curves
   and coverage checks also stay under the ignored hourly-weather directory.
+  `wind_rose.R --season=summer` produces an individual directional-frequency rose
+  with a calm-report percentage in the center, using the exact selected wind
+  hours and separately checked directions. Variable/missing directions remain
+  outside the compass sectors. Its plots, counts and audits also stay local-only.
+  `wind_roses_panel.R` verifies all four seasonal products and assembles them
+  in a 2 x 2 figure with a common radial scale, preserving the summer prototype.
+  `wind_direction_resolution.R` diagnoses the cardinal-sector aliasing caused
+  by placing 10-degree reports into 22.5-degree bins. It saves modern roses
+  with original and aligned 30-degree bins, without overwriting prior figures.
+  `wind_rose_correction.R` applies Applequist's individual-report proportionate
+  binning to the full seasonal record: 10-degree reports receive fractional
+  sector weights, while other-resolution directions retain their sectors.
+  The corrected 16-sector panel preserves all sample/category totals and the
+  original radial scale; it and its validation/weight tables remain local-only.
 
 - `annual-rainfall/` freezes a separate December 2026 daily snapshot and sums
   complete calendar-year precipitation. It checks daily quality/measurement

@@ -343,6 +343,114 @@ New outputs remain in Git-ignored
 coverage counts, descriptive seasonal differences and `REPORT.md`.
 The pooled wind release and its input hashes are preserved unchanged.
 
+## Seasonal wind roses
+
+For the initial summer example, run:
+
+```sh
+Rscript hourly-coverage/wind_rose.R --season=summer
+```
+
+The plot uses the exact fixed-hour wind-speed selection from `wind_calendar.R`,
+joining direction and its separate quality/provenance metadata at the original
+raw observation rows. It excludes explicit specials and retains one accepted
+wind observation within 15 minutes of each fixed-EST hour. All available hours
+in complete calendar-season opportunities are pooled; no daily-maxima coverage
+filter or missing-hour imputation is applied.
+
+Sixteen petals show meteorological direction **from** true north, clockwise.
+Radial length gives percentage of all selected wind hours, with zero at the
+inner circle. The center gives the reported-calm percentage (zero sustained
+speed). Variable and unavailable/rejected directions remain separate categories
+and are not assigned to north. Petals plus these categories sum to 100%.
+There are no speed classes or gusts in this initial directional-frequency plot.
+Rounded source directions can produce heaping in the 16-sector bins.
+
+The runner also accepts `spring`, `fall` or `winter`. To generate any missing
+seasons and assemble the shared-scale 2 x 2 plot, run:
+
+```sh
+Rscript hourly-coverage/wind_roses_panel.R
+```
+
+Panel order is spring/summer on top and fall/winter below. All four share the
+same radial scale and inner circle, with the calm percentage centered in each.
+The earlier summer prototype is preserved. The combined PNG, frequency/coverage
+summary tables and provenance are saved in the `four-season-panel-v1/` directory
+under `wind-roses-v1/`.
+
+Seasonal boundaries omit incomplete initial spring/winter and the unfinished
+winter 2026-27. Individual files stay in Git-ignored
+`local-data/hourly-weather/ghcnh-2026-12-15/wind-roses-v1/<season>/`, including
+the PNG, direction/category frequency tables, yearly coverage, selected-hour
+audit, source hashes and `REPORT.md`. Earlier wind analyses are unchanged.
+
+### Direction rounding and cardinal-sector bias
+
+The original 16-sector roses assign mostly 10-degree reported directions to
+22.5-degree bins. This creates unequal support: cardinal bins capture three
+reporting values while other bins capture two. Under a uniform direction
+distribution this produces a +33% cardinal-bin bias and -11% elsewhere.
+That plotting artifact must be distinguished from real directional preferences
+or an instrument/observer preference for cardinal directions.
+
+```sh
+Rscript hourly-coverage/wind_direction_resolution.R
+```
+
+This audit quantifies reporting precision before/since 2000, retains the
+rare non-10-degree records, tests the bin mapping on a uniform direction grid,
+and redraws the since-2000 seasons with both original 22.5-degree sectors and
+aligned 30-degree sectors. Every 30-degree sector has three 10-degree reporting
+values; this coarser alternative avoids the particular bin/grid mismatch
+without jittering or redistributing observations. Percentages have different
+angular support between the two bin widths and should be interpreted accordingly.
+
+Modern spring/summer/fall use 2000-2026; winters cover 2000-01 through 2025-26.
+The same fixed-hour samples, calm percentages and denominators apply to both
+binning methods. Earlier plots are preserved for provenance. Prefer the aligned
+bins when assessing the modern directional distribution.
+
+Outputs stay Git-ignored under `wind-roses-v1/direction-resolution-v1/`, including
+`seasonal_wind_roses_since_2000_30deg.png`,
+`seasonal_wind_roses_since_2000_16sector.png`, resolution/frequency audits and
+`REPORT.md`. The report links NOAA reporting documentation and the primary
+papers describing the binning bias.
+
+### Corrected full-record 16-sector roses
+
+```sh
+Rscript hourly-coverage/wind_rose_correction.R
+```
+
+This runner applies the individual-report proportionate-binning method described
+in [Applequist (2012)](https://doi.org/10.1175/JAMC-D-11-0193.1) to the full
+seasonal record and restores the familiar 16 compass sectors. Each 10-degree
+report is treated as a uniform interval five degrees either side of its center,
+with fractional contributions determined by overlap with the 22.5-degree output
+sectors. For example, 100 degrees contributes 0.625 to E and 0.375 to ESE.
+
+Non-10-degree directions remain in their original sectors, including legacy
+compass-point codes; no unsupported reporting interval is assigned to these
+values. Legacy cardinal values are also unchanged because their intervals lie
+wholly inside the corresponding output sector. No angular jitter is applied.
+This removes the methodological reporting-grid bias under the interval model;
+it does not correct instrument, exposure or observer preferences.
+
+All selected hourly samples, complete calendar-season boundaries and calm,
+variable and unavailable-direction denominators are preserved. Corrected
+directional counts are fractional equivalent hours and sum to the original
+directional total. The 2 x 2 plot uses the original full-record radial scale.
+Uniform-grid, north-wrap and published-example checks accompany the result.
+
+Outputs stay Git-ignored under
+`wind-roses-v1/applequist-proportionate-full-record-v1/`, including
+`seasonal_wind_roses_applequist_corrected.png`, original/corrected frequencies,
+individual-direction allocation weights, annual precision/sample counts,
+`REPORT.md` and provenance checks. Use this corrected full-record figure in
+place of the original uncorrected 16-sector comparison; earlier files remain
+preserved for provenance.
+
 ## Sources
 
 - [NOAA GHCNh overview](https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly)
