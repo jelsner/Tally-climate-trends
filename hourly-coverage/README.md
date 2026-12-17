@@ -451,6 +451,39 @@ individual-direction allocation weights, annual precision/sample counts,
 place of the original uncorrected 16-sector comparison; earlier files remain
 preserved for provenance.
 
+## Calendar timing of thunderstorm reports
+
+```sh
+Rscript hourly-coverage/calendar_thunder.R
+```
+
+This analysis decodes all nine present-weather channels at the original
+fixed-hour temperature-selected timestamps, counts each hour once, and plots
+calendar frequencies of current thunderstorm-coded hours and days. It uses
+the existing frozen source from March 29, 1961 onward; no report is selected
+or replaced because it contains thunder. The separate `thunder_rules.R` keeps
+MW/AW/AU namespaces, vicinity, past-hour and lightning-only codes distinct.
+Weather QC uses the existing source-aware legacy rules.
+
+The hourly denominator is all selected hours, including blank weather fields.
+The daily denominator requires at least 20 selected hours and four in each
+six-hour quarter. Missing or blank reports do not certify thunder-free weather.
+Thin curves are raw calendar-day frequencies; thick curves pool events and
+observed opportunities across centered circular 31-day windows. February 29
+is excluded from the plot and retained in monthly/coverage tables.
+
+The runner retains 15/45-day smoothing, broader vicinity/past-hour definitions,
+all-report and tighter-hourly selections, 30-year cohort comparisons, source
+and quality inventories, annual coverage and event-code provenance. Reported
+peak-window centers are descriptive; no precise timing-change or climate-trend
+test is made. Observing-system and encoding changes remain limitations.
+
+Outputs stay Git-ignored under
+`local-data/hourly-weather/ghcnh-2026-12-15/calendar-thunder-v1/`, including
+`calendar_thunder_frequency.png`, `calendar_thunder_frequencies.csv`,
+`monthly_thunder_frequencies.csv`, `descriptive_31_day_peak_windows.csv`,
+hourly/daily audits, `REPORT.md` and provenance checks.
+
 ## Sources
 
 - [NOAA GHCNh overview](https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly)

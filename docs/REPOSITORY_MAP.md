@@ -43,6 +43,10 @@ Reports are `../warming-normalization/results/REPORT.md` and
   hours by calendar year, audits code/temperature conflicts and weather-code
   availability, and estimates descriptive rare-count trends. Original METAR
   spot checks and source manifests accompany the local-only snow report.
+  `calendar_thunder.R` uses the selected timestamps to count current
+  thunderstorm-coded hours and days by calendar date, with circular smoothing,
+  source/QC and coverage checks, and separate vicinity/past-hour sensitivities.
+  Detailed flags, frequency curves and the report remain local-only.
   `wind_calendar.R` separately averages daily maximum reported winds by
   calendar date with circular smoothing and daily coverage checks. Sustained
   wind and conditional reported-gust-day curves are explicitly distinguished;
