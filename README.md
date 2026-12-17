@@ -18,11 +18,13 @@ outside its current scope.
 | Spring and fall calendar-average highs and lows | [1962-1991 versus 1997-2026, shared-axis plots](seasonal-calendar/README.md) | `Rscript seasonal-calendar/plot_spring_fall.R` |
 | Hourly airport coverage and fixed-hour selection from March 29, 1961 | [Local-only archive, audit and hourly series](hourly-coverage/README.md) | `Rscript hourly-coverage/select_hourly.R` after download and audit |
 | Winter means from hourly observations, 1961-62 onward | [Completeness, weighted means and comparisons](hourly-coverage/README.md#compute-winter-means-through-time) | `Rscript hourly-coverage/winter_means.R` after selection |
+| Hottest/coldest summers and winters from hourly observations | [Seasonal rankings with coverage flags](hourly-coverage/README.md#rank-hottest-and-coldest-summers-and-winters) | `Rscript hourly-coverage/seasonal_temperature_rankings.R` after winter means |
 | Winter warming by clock hour, 1961-62 onward | [Matched winters and paired hour comparisons](hourly-coverage/README.md#compare-warming-at-each-clock-hour) | `Rscript hourly-coverage/winter_hour_trends.R` after winter means |
 | Snow-bearing hourly reports since March 29, 1961 | [Snow coding, annual counts and reporting limitations](hourly-coverage/README.md#count-snow-bearing-reports) | `Rscript hourly-coverage/snow_reports.R` after selection and codebook download |
 | Calendar cycle of daily maximum reported winds since 1961 | [Sustained-wind and conditional reported-gust curves](hourly-coverage/README.md#calendar-cycle-of-daily-maximum-reported-winds) | `Rscript hourly-coverage/wind_calendar.R` |
 | Calendar daily maximum sustained winds, early and later epochs | [1962-1991 versus 1997-2026 with sampling sensitivity](hourly-coverage/README.md#compare-early-and-later-wind-epochs) | `Rscript hourly-coverage/wind_calendar_epochs.R` after pooled wind analysis |
 | Annual precipitation from daily observations | [Complete annual totals, station eras and trend checks](annual-rainfall/README.md) | `Rscript annual-rainfall/run_analysis.R` after daily snapshot download |
+| Ten driest and wettest calendar years, 1961 onward | [Complete-year rainfall rankings and exclusions](annual-rainfall/README.md#rank-driest-and-wettest-years) | `Rscript annual-rainfall/rank_years.R` after annual totals |
 | Quantile trends in annual precipitation, 1962–2025 | [Median and upper-percentile regressions](annual-rainfall/README.md#quantile-regression-of-annual-totals) | `Rscript annual-rainfall/run_quantile_analysis.R` after annual totals |
 | Preserved 2026 extreme-heat extension | [Heat study report](extension-2026/REPORT.md) | `python3 extension-2026/run_analysis.py` |
 

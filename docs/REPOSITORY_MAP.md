@@ -32,6 +32,10 @@ Reports are `../warming-normalization/results/REPORT.md` and
   with threshold and matched-daily-record comparisons. The selected data,
   means, reports, figures and provenance also remain local-only. Run
   `Rscript hourly-coverage/winter_means.R` after selection.
+  `seasonal_temperature_rankings.R` ranks all-hour JJA and DJF means,
+  preserving the prior estimator and explicitly flagging seasons that fail
+  the earlier completeness criteria. Available-observation and eligible-only
+  top-ten lists, full coverage and sensitivities remain local-only.
   `winter_hour_trends.R` then compares all 24 clock-hour trends on identical
   eligible winter sets, with paired differences and multiple-comparison
   uncertainty. These outputs also remain local-only.
@@ -59,6 +63,11 @@ Reports are `../warming-normalization/results/REPORT.md` and
   trends on the same complete 1962-2025 years, with joint calendar-block
   resampling, paired slope comparisons and upper-tail influence diagnostics.
   Quantile data, figures, bootstrap draws and reports also remain local-only.
+  `rank_years.R` separately lists the ten driest and wettest complete calendar
+  years from 1961 onward, rechecking daily sums and annual coverage. Incomplete
+  2004 and 2026 are excluded; 1961 is flagged for spanning the airport move.
+  Rankings, sensitivities and provenance remain local-only in the snapshot's
+  `annual-rankings-v1/` directory.
 
 The seasonal winter analysis follows the preserved design in
 [`WINTER_WARMING_PLAN.md`](WINTER_WARMING_PLAN.md). Its implemented runner and

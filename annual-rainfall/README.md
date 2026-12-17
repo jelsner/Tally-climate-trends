@@ -94,6 +94,32 @@ contains plots, assumptions, uncertainty and sensitivity comparisons. Full
 bootstrap indices and coefficients are saved for reproducibility. The earlier
 annual totals, OLS results and data inputs remain unchanged.
 
+## Rank driest and wettest years
+
+After the annual totals have been saved, run:
+
+```sh
+Rscript annual-rainfall/rank_years.R
+```
+
+This separate script complements the hourly summer/winter temperature rankings
+with the ten driest and ten wettest calendar years from 1961 onward. It uses
+complete daily precipitation totals rather than overlapping hourly accumulations.
+It rechecks coverage and native integer totals against the saved daily audit,
+then ranks before rounding to inches. No source or preceding report is changed.
+
+The current release includes 64 complete years, 1961-2025. The year 2004 is
+excluded for three missing daily amounts; 2026 is unfinished. The year 1961
+spans the March airport move and is flagged. The previously documented official
+2025 trace supplement remains in the primary total. Provider-only and
+1962-forward sensitivity rankings are also saved.
+
+All generated products stay in Git-ignored
+`local-data/daily-weather/ghcnd-2026-12-15/annual-rankings-v1/`, including
+`top_ten_driest_and_wettest_years.csv`, `all_annual_rainfall_rankings.csv`,
+the coverage/exclusion tables, `REPORT.md` and provenance checks. No incomplete
+year is scaled or zero-filled to create a total.
+
 ## Interpretation
 
 Annual total trends do not establish changes in rainfall intensity, dry-spell

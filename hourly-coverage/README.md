@@ -186,6 +186,45 @@ Hashes, synthetic and real-data verification, and the R session are saved
 alongside them. The runner verifies the existing raw snapshot without a refresh
 and refuses changed analysis inputs within this release.
 
+## Rank hottest and coldest summers and winters
+
+After hourly selection and the winter means have been saved, run:
+
+```sh
+Rscript hourly-coverage/seasonal_temperature_rankings.R
+```
+
+Ranks use all-hour, clock-balanced seasonal means from the primary hourly
+temperature selection. Summers are June-August, 1961-2026; winters are
+December-February, 1961-62 through 2025-26, labelled by ending year.
+The unfinished 2026-27 winter is excluded. No daily-extrema means are used.
+
+The main descriptive lists include all completed seasons and flag those that
+fail the earlier primary completeness criteria. Available-observation means
+are computed with the same equal clock-hour/month weighting as before, without
+filling missing temperatures. Every season has observations in all 72
+month/hour cells. Flagged estimates and their ranks remain provisional.
+The earlier winter trend analysis and its eligibility rules are unchanged.
+
+Separate eligible-only rankings retain the original 99% season, 98% month,
+90% month/hour and six-hour-gap requirements. Strict/relaxed coverage and
+alternative hourly selections are saved as sensitivities. All DJF means and
+eligibility are checked against the preceding winter analysis.
+
+All generated files stay under Git-ignored
+`local-data/hourly-weather/ghcnh-2026-12-15/season-rankings-v1/`.
+`top_ten_summers_and_winters.csv` and `REPORT.md` provide the main lists;
+`top_ten_primary_eligible_seasons.csv` provides the eligible-only comparison.
+The full seasonal coverage, available-observation means, rankings and provenance
+are retained beside them. Rankings use unrounded means; displayed rounding
+can hide small differences and is not evidence of a statistically distinct rank.
+
+For the accompanying complete-calendar-year precipitation rankings, run
+`Rscript annual-rainfall/rank_years.R` after the daily rainfall analysis.
+See [driest/wettest year rankings](../annual-rainfall/README.md#rank-driest-and-wettest-years).
+Rainfall totals use daily observations, independently of these hourly
+temperature means.
+
 ## Compare warming at each clock hour
 
 After winter means have been computed, run:
