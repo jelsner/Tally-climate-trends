@@ -10,6 +10,7 @@ Rscript soil-moisture-memory/run_analysis.R
 Rscript cold-extremes/run_analysis.R
 Rscript winter-warming/run_analysis.R
 Rscript summer-temperature/run_analysis.R
+Rscript seasonal-calendar/plot_spring_fall.R
 python3 extension-2026/run_analysis.py
 ```
 
@@ -38,6 +39,14 @@ Reports are `../warming-normalization/results/REPORT.md` and
   hours by calendar year, audits code/temperature conflicts and weather-code
   availability, and estimates descriptive rare-count trends. Original METAR
   spot checks and source manifests accompany the local-only snow report.
+  `wind_calendar.R` separately averages daily maximum reported winds by
+  calendar date with circular smoothing and daily coverage checks. Sustained
+  wind and conditional reported-gust-day curves are explicitly distinguished;
+  missing gusts are never zero-filled. Wind outputs also remain local-only.
+  `wind_calendar_epochs.R` adds a separate sustained-wind comparison for
+  1962-1991 versus 1997-2026, with matched fixed-hour sampling sensitivity.
+  The pooled wind release remains unchanged; generated epoch plots, curves
+  and coverage checks also stay under the ignored hourly-weather directory.
 
 - `annual-rainfall/` freezes a separate December 2026 daily snapshot and sums
   complete calendar-year precipitation. It checks daily quality/measurement
@@ -87,6 +96,12 @@ The seasonal winter analysis follows the preserved design in
   All generated tables, draws, shared-axis plots, reports and provenance stay
   under Git-ignored `local-data/summer-temperature/`. See the module README
   for requirements and the final high-only output release path.
+- `seasonal-calendar/` produces spring and fall calendar-average high/low
+  plots for 1962-1991 versus 1997-2026, with raw and centered 31-day curves.
+  Every raw calendar mean uses 30 values. Recent fall smoothing ends November
+  27 because its December padding is incomplete. New native observations,
+  audits and figures stay in Git-ignored `local-data/temperature-calendar-seasons/`.
+  No extreme-date estimate or trend fit is computed by this separate runner.
 - `archive/` contains historical figures and exploratory notebooks. It is not
   part of either runner. Source bytes are preserved after the moves.
 - `docs/ANNUAL_UPDATE.md` describes the checks and work needed for future yearly

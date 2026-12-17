@@ -15,10 +15,13 @@ outside its current scope.
 | Winter warming, 1940-41 through 2025-26 | [Seasonal temperature and cold-event report](winter-warming/results/REPORT.md) | `Rscript winter-warming/run_analysis.R` |
 | Calendar timing of the coldest average low/high | [Two 30-winter cohorts, raw and smoothed minima](winter-warming/README.md#calendar-dates-of-the-coldest-averages) | `Rscript winter-warming/calendar_minima.R` |
 | Summer temperature means, high-temperature quantiles and hottest calendar dates, 1962-2026 | [Complete summers and two 30-year cohorts](summer-temperature/README.md) | `Rscript summer-temperature/run_analysis.R` |
+| Spring and fall calendar-average highs and lows | [1962-1991 versus 1997-2026, shared-axis plots](seasonal-calendar/README.md) | `Rscript seasonal-calendar/plot_spring_fall.R` |
 | Hourly airport coverage and fixed-hour selection from March 29, 1961 | [Local-only archive, audit and hourly series](hourly-coverage/README.md) | `Rscript hourly-coverage/select_hourly.R` after download and audit |
 | Winter means from hourly observations, 1961-62 onward | [Completeness, weighted means and comparisons](hourly-coverage/README.md#compute-winter-means-through-time) | `Rscript hourly-coverage/winter_means.R` after selection |
 | Winter warming by clock hour, 1961-62 onward | [Matched winters and paired hour comparisons](hourly-coverage/README.md#compare-warming-at-each-clock-hour) | `Rscript hourly-coverage/winter_hour_trends.R` after winter means |
 | Snow-bearing hourly reports since March 29, 1961 | [Snow coding, annual counts and reporting limitations](hourly-coverage/README.md#count-snow-bearing-reports) | `Rscript hourly-coverage/snow_reports.R` after selection and codebook download |
+| Calendar cycle of daily maximum reported winds since 1961 | [Sustained-wind and conditional reported-gust curves](hourly-coverage/README.md#calendar-cycle-of-daily-maximum-reported-winds) | `Rscript hourly-coverage/wind_calendar.R` |
+| Calendar daily maximum sustained winds, early and later epochs | [1962-1991 versus 1997-2026 with sampling sensitivity](hourly-coverage/README.md#compare-early-and-later-wind-epochs) | `Rscript hourly-coverage/wind_calendar_epochs.R` after pooled wind analysis |
 | Annual precipitation from daily observations | [Complete annual totals, station eras and trend checks](annual-rainfall/README.md) | `Rscript annual-rainfall/run_analysis.R` after daily snapshot download |
 | Quantile trends in annual precipitation, 1962–2025 | [Median and upper-percentile regressions](annual-rainfall/README.md#quantile-regression-of-annual-totals) | `Rscript annual-rainfall/run_quantile_analysis.R` after annual totals |
 | Preserved 2026 extreme-heat extension | [Heat study report](extension-2026/REPORT.md) | `python3 extension-2026/run_analysis.py` |
@@ -49,6 +52,7 @@ validation models and documented repairs are retained unchanged.
 | `cold-extremes/` | Annual freezing-low and cool-high counts, trends and source checks |
 | `winter-warming/` | Complete winter temperatures and cold-event counts, station eras and coverage checks |
 | `summer-temperature/` | Summer means, high-only quantile trends and calendar peaks; generated data and results stay in Git-ignored `local-data/` |
+| `seasonal-calendar/` | Spring and fall calendar-mean plots; new observations and generated figures stay in Git-ignored `local-data/` |
 | `hourly-coverage/` | Hourly download, audit, selection and winter-mean scripts; data and generated outputs stay in Git-ignored `local-data/` |
 | `annual-rainfall/` | Daily precipitation download, completeness and annual-trend scripts; new data and results stay in Git-ignored `local-data/` |
 | `extension-2026/` | Reproducible heat extension, snapshots and results |

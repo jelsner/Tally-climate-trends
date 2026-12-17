@@ -244,6 +244,66 @@ transmitted code content, not snowfall on the ground, and never replaces the
 main observations. Download URLs for the codebook and validation files are
 preserved in the saved manifests; existing snapshots are not refreshed.
 
+## Calendar cycle of daily maximum reported winds
+
+```sh
+Rscript hourly-coverage/wind_calendar.R
+```
+
+The [wind-calendar design](WIND_CALENDAR_DESIGN.md) pools the record from
+March 29, 1961 onward and averages each day's maximum reported wind speed
+by calendar date. It does not fit trends or divide the sample into epochs.
+The main plot uses thin raw calendar means and thick circular 31-day averages,
+with December/January wrapping and February 29 omitted from the common axis.
+Native m/s is converted to mph.
+
+Days require source-QC-accepted sustained wind in at least 20 distinct EST
+hours, with at least four in each six-hour block. All accepted reports on
+those days supply the daily maximum; the value is a report maximum rather
+than a continuously monitored daily peak. Source QC, report types and averaging
+durations are retained in the audits. Fixed-hour and 18/24-hour coverage
+sensitivities accompany the primary curve.
+
+Gusts occur in a separate panel averaging maxima only over qualifying days
+with an actual accepted gust report. Their available span begins in 1965;
+missing gusts are never zero-filled or replaced by sustained wind. This is a
+conditional reported-gust-day curve, not an all-day maximum-gust climatology.
+Both panels use mph with separate vertical ranges for readability.
+
+All new files remain in Git-ignored
+`local-data/hourly-weather/ghcnh-2026-12-15/wind-calendar-v1/`. Main files are
+`annual_calendar_daily_maximum_wind.png`, `annual_calendar_wind_curves.csv`,
+`daily_reported_wind_maxima.csv` and `REPORT.md`. Coverage counts, quality/source
+inventories, largest retained reports, sensitivity tables and provenance are
+saved alongside them. Earlier selection, winter and snow products are unchanged.
+
+### Compare early and later wind epochs
+
+After the pooled wind analysis, run:
+
+```sh
+Rscript hourly-coverage/wind_calendar_epochs.R
+```
+
+This separate plot compares daily maximum reported sustained winds for
+1962-1991 versus 1997-2026, using the temperature-comparison calendar years.
+It includes thin raw means and thick circular 31-day means, with no gusts.
+Qualifying values per calendar date range from 28-30 earlier and 27-30 later;
+the 2026 hourly sample ends December 8. Missing days are not filled.
+
+A companion plot uses one report per clock hour on days passing both daily
+coverage screens. All-report and fixed-hour maxima are also saved for those
+same matched dates. The apparent summer increase is strongly sensitive to
+report sampling. Instrument, exposure and averaging-duration changes further
+limit interpreting this descriptive comparison as a wind-climate trend.
+
+New outputs remain in Git-ignored
+`local-data/hourly-weather/ghcnh-2026-12-15/wind-calendar-epochs-v1/`, including
+`calendar_daily_maximum_wind_epochs.png`,
+`calendar_daily_maximum_wind_epochs_fixed_hour.png`, raw/smoothed curves,
+coverage counts, descriptive seasonal differences and `REPORT.md`.
+The pooled wind release and its input hashes are preserved unchanged.
+
 ## Sources
 
 - [NOAA GHCNh overview](https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly)
