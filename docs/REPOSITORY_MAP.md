@@ -134,6 +134,25 @@ The seasonal winter analysis follows the preserved design in
   27 because its December padding is incomplete. New native observations,
   audits and figures stay in Git-ignored `local-data/temperature-calendar-seasons/`.
   No extreme-date estimate or trend fit is computed by this separate runner.
+- `global-temperature/` compares airport monthly daily-midpoint means with
+  Berkeley Earth's global land/ocean series for 1962–2025. Separate calendar-month
+  trends are removed before correlations and conditional warm proportions are
+  calculated. Paired year-block intervals, NASA and hourly/native-QC checks,
+  nonlinear controls and station-era sensitivities accompany the local report.
+  All new source files, hashes, detailed audits, plots and results remain
+  Git-ignored under `local-data/global-temperature/`.
+  The separate `temperature_antipode.R` searches the Berkeley 5° field for
+  strongest negative counterparts, with individual-month and pooled maps,
+  split-period selection/validation, geographic-antipode comparison and a
+  search-wide circular-shift diagnostic. Its separate local-only release
+  preserves the preceding global-average correlation analysis.
+- `global-precipitation/` repeats the spatial-counterpart search with complete
+  airport monthly rainfall totals and GPCC Monthly V2025 land precipitation.
+  It excludes incomplete 2004 from primary pooled calculations, retains all
+  otherwise valid months as a sensitivity, audits station support, and checks
+  square-root/rank alternatives and split-period stability. Sources and outputs
+  remain Git-ignored under `local-data/global-precipitation/`; existing rainfall
+  and temperature analyses are unchanged.
 - `archive/` contains historical figures and exploratory notebooks. It is not
   part of either runner. Source bytes are preserved after the moves.
 - `docs/ANNUAL_UPDATE.md` describes the checks and work needed for future yearly

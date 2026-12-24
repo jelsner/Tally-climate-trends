@@ -23,6 +23,9 @@ outside its current scope.
 | Snow-bearing hourly reports since March 29, 1961 | [Snow coding, annual counts and reporting limitations](hourly-coverage/README.md#count-snow-bearing-reports) | `Rscript hourly-coverage/snow_reports.R` after selection and codebook download |
 | Calendar timing of thunderstorm reports | [Hourly and daily frequencies with circular smoothing](hourly-coverage/README.md#calendar-timing-of-thunderstorm-reports) | `Rscript hourly-coverage/calendar_thunder.R` after selection and codebook download |
 | Calendar-day dew point climatology | [Annual cycle, monthly distributions and hour-of-day means](hourly-coverage/README.md#dew-point-climatology) | `Rscript hourly-coverage/dewpoint_climatology.R` after selection |
+| Airport versus global monthly temperature, controlling time trends | [Calendar-month correlations and conditional warm proportions](global-temperature/README.md) | `Rscript global-temperature/run_analysis.R` after global source download |
+| Tallahassee temperature-anomaly counterparts | [Spatial negative-correlation search and split-period checks](global-temperature/README.md#temperature-anomaly-counterparts-statistical-antipode-exploration) | `Rscript global-temperature/temperature_antipode.R` after gridded source download |
+| Tallahassee precipitation-anomaly counterparts | [Land precipitation search, skewness and split-period checks](global-precipitation/README.md) | `Rscript global-precipitation/run_analysis.R` after GPCC download |
 | Calendar cycle of daily maximum reported winds since 1961 | [Sustained-wind and conditional reported-gust curves](hourly-coverage/README.md#calendar-cycle-of-daily-maximum-reported-winds) | `Rscript hourly-coverage/wind_calendar.R` |
 | Calendar daily maximum sustained winds, early and later epochs | [1962-1991 versus 1997-2026 with sampling sensitivity](hourly-coverage/README.md#compare-early-and-later-wind-epochs) | `Rscript hourly-coverage/wind_calendar_epochs.R` after pooled wind analysis |
 | Seasonal hourly wind-direction frequencies | [Four-panel wind roses with calm-report percentages](hourly-coverage/README.md#seasonal-wind-roses) | `Rscript hourly-coverage/wind_roses_panel.R` after pooled wind analysis |
@@ -62,6 +65,8 @@ validation models and documented repairs are retained unchanged.
 | `seasonal-calendar/` | Spring and fall calendar-mean plots; new observations and generated figures stay in Git-ignored `local-data/` |
 | `hourly-coverage/` | Hourly download, audit, selection and winter-mean scripts; data and generated outputs stay in Git-ignored `local-data/` |
 | `annual-rainfall/` | Daily precipitation download, completeness and annual-trend scripts; new data and results stay in Git-ignored `local-data/` |
+| `global-temperature/` | Detrended airport/global monthly correlations, conditional warm proportions and source sensitivities; downloaded data and outputs stay in Git-ignored `local-data/` |
+| `global-precipitation/` | Monthly rainfall counterpart maps, GPCC source checks, skewness and discovery/validation; sources and outputs stay in Git-ignored `local-data/` |
 | `extension-2026/` | Reproducible heat extension, snapshots and results |
 | `docs/` | [Repository map](docs/REPOSITORY_MAP.md), [annual update guide](docs/ANNUAL_UPDATE.md), [cleanup record](docs/CLEANUP.md) |
 | `archive/` | Older exploratory notebooks and publication-era figures |
