@@ -7,6 +7,12 @@ outside its current scope.
 
 ## Current analyses
 
+The [December 26, 2026 project synthesis](climate-summary/REPORT.md) brings
+together the important changes and relationships across these analyses,
+with a source appendix and explicit coverage and interpretation limits.
+See the [synthesis build guide](climate-summary/README.md) for the local PDF,
+standalone HTML, figures and evidence tables.
+
 | Analysis | Report | Reproduce from the repository root |
 |---|---|---|
 | Climate trends per degree of global warming, 1945-2025 | [Annual results and monthly KBDI supplement](warming-normalization/results/REPORT.md) | `Rscript warming-normalization/run_analysis.R` |
@@ -57,6 +63,7 @@ validation models and documented repairs are retained unchanged.
 
 | Directory | Contents |
 |---|---|
+| `climate-summary/` | Project synthesis, evidence extraction and document builders; generated report formats and figures stay in Git-ignored `local-data/` |
 | `warming-normalization/` | Current R analysis, frozen inputs and generated results |
 | `soil-moisture-memory/` | Independent measured-moisture comparison, matched dates and trailing averages |
 | `cold-extremes/` | Annual freezing-low and cool-high counts, trends and source checks |

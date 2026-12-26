@@ -21,6 +21,12 @@ Reports are `../warming-normalization/results/REPORT.md` and
 
 ## Source and result boundaries
 
+- `climate-summary/` synthesizes the saved findings across the project without
+  refitting original models or refreshing observations. Its editable report,
+  evidence extractor and document/plot builders are versionable source files;
+  generated PDF/HTML/Markdown copies, figures, evidence tables, source hashes
+  and page-review images stay in Git-ignored `local-data/climate-summary/`.
+  See the module README for dependencies and local build instructions.
 - `hourly-coverage/` downloads and verifies the NOAA GHCNh airport archive and
   audits reporting coverage from March 29, 1961. All downloaded and generated
   data are in Git-ignored `local-data/hourly-weather/`; they are not included
